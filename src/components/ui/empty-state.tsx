@@ -1,7 +1,7 @@
 import { mergeClassNames } from "@/lib/merge-class-names";
 
 type EmptyStateProps = Omit<React.ComponentProps<"div">, "title"> & {
-  icon: React.ReactNode;
+  icon?: React.ReactNode;
   title: React.ReactNode;
   description?: React.ReactNode;
 };
@@ -22,12 +22,14 @@ export function EmptyState({
       )}
       {...props}
     >
-      <span
-        aria-hidden
-        className="mb-2 flex size-11 items-center justify-center rounded-full bg-neutral-weak text-neutral-subtle [&>svg]:size-5"
-      >
-        {icon}
-      </span>
+      {icon && (
+        <span
+          aria-hidden
+          className="mb-2 flex size-11 items-center justify-center rounded-full bg-neutral-weak text-neutral-subtle [&>svg]:size-5"
+        >
+          {icon}
+        </span>
+      )}
       <p className="text-body-strong wrap-anywhere text-neutral">{title}</p>
 
       {description && (

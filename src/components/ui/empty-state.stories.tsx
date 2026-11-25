@@ -29,6 +29,22 @@ export const WithoutDescription: Story = {
   args: { description: undefined },
 };
 
+export const WithoutIcon: Story = {
+  args: {
+    icon: undefined,
+    title: "아직 시리즈가 없습니다",
+    description:
+      "같은 주제로 이어지는 글을 묶으면 여기에 시리즈로 모아 보여 드립니다.",
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: "아이콘 없이 제목과 설명만 보여 줍니다.",
+      },
+    },
+  },
+};
+
 export const LongTitle: Story = {
   args: {
     title: `‘${"kubernetes".repeat(8)}’와 일치하는 글이 없습니다`,
