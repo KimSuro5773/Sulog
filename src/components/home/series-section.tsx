@@ -1,3 +1,5 @@
+import { FileStack } from "lucide-react";
+
 import { HomeSection } from "@/components/home/home-section";
 import {
   SeriesCard,
@@ -16,9 +18,10 @@ export function SeriesSection({ series }: SeriesSectionProps) {
     return (
       <HomeSection title="시리즈">
         <EmptyState
+          icon={<FileStack />}
           title="아직 시리즈가 없습니다"
-          description="같은 주제로 이어지는 글을 묶으면 여기에 시리즈로 모아 보여 드립니다."
-          className="py-12"
+          description="첫 시리즈를 준비하고 있습니다. 조금만 기다려 주세요."
+          className="rounded-lg bg-neutral-subtle py-12"
         />
       </HomeSection>
     );

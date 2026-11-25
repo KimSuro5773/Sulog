@@ -24,7 +24,7 @@ export function LatestPosts({ posts }: LatestPostsProps) {
           icon={<FileText />}
           title="아직 발행한 아티클이 없습니다"
           description="첫 글을 준비하고 있습니다. 조금만 기다려 주세요."
-          className="py-16"
+          className="rounded-lg bg-neutral-subtle py-16"
         />
       </HomeSection>
     );
