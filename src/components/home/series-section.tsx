@@ -29,7 +29,7 @@ export function SeriesSection({ series }: SeriesSectionProps) {
 
   return (
     <HomeSection title="시리즈">
-      <ul className="grid gap-6 tablet:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-6 tablet:grid-cols-3">
         {series.map(({ id, ...item }) => (
           <li key={id}>
             <SeriesCard {...item} />
