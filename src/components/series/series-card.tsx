@@ -28,9 +28,14 @@ export function SeriesCard({
   return (
     <article
       data-slot="series-card"
-      className="relative flex h-full flex-col rounded-lg bg-neutral-subtle p-6 has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-focus-ring"
+      className="group/series relative flex h-full flex-col rounded-lg bg-neutral-subtle p-6 transition-colors duration-fast hover:bg-neutral-weak has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-focus-ring"
     >
-      <Thumbnail src={thumbnailSrc} fullWidth sizes={THUMBNAIL_SIZES} />
+      <Thumbnail
+        src={thumbnailSrc}
+        fullWidth
+        sizes={THUMBNAIL_SIZES}
+        className="transition-colors duration-fast group-hover/series:bg-neutral-weak-pressed"
+      />
       <div className="mt-4 flex flex-col gap-2">
         <h3 className="text-title-5 text-neutral">
           <Link

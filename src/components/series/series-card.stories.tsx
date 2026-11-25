@@ -55,3 +55,9 @@ export const LongContent: Story = {
     },
   },
 };
+
+export const Hovered: Story = {
+  parameters: {
+    pseudo: { hover: true },
+  },
+};
