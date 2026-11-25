@@ -8,10 +8,15 @@ import { mergeClassNames } from "@/lib/merge-class-names";
 
 type ThumbnailProps = {
   src?: string;
+  sizes?: string;
   className?: string;
 };
 
-export function Thumbnail({ src, className }: ThumbnailProps) {
+export function Thumbnail({
+  src,
+  sizes = "(min-width: 48rem) 200px, 96px",
+  className,
+}: ThumbnailProps) {
   const [failedSrc, setFailedSrc] = useState<string>();
   const imageSrc = !src || src === failedSrc ? thumbnailFallback : src;
 
@@ -28,7 +33,7 @@ export function Thumbnail({ src, className }: ThumbnailProps) {
           src={imageSrc}
           alt=""
           fill
-          sizes="(min-width: 48rem) 200px, 96px"
+          sizes={sizes}
           className="object-cover dark:brightness-92"
           onError={() => setFailedSrc(src)}
         />
