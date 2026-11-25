@@ -8,7 +8,7 @@ const sampleImage = `data:image/svg+xml,${encodeURIComponent(
 
 const sizes = [
   { size: "sm", label: "sm 24px" },
-  { size: "md", label: "md 32px · 댓글, 최신 댓글" },
+  { size: "md", label: "md 32px · 댓글" },
   { size: "lg", label: "lg 56px · 작성자 소개, 소개 페이지" },
 ] as const;
 

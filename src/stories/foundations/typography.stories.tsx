@@ -10,7 +10,10 @@ const responsiveTokens: TypographyToken[] = [
   { className: "text-title-1", usage: "글 제목" },
   { className: "text-title-2", usage: "본문 h2" },
   { className: "text-title-3", usage: "본문 h3, 홈 영역 제목" },
-  { className: "text-title-4", usage: "본문 h4, 글 목록 항목 제목" },
+  {
+    className: "text-title-4",
+    usage: "본문 h4, 글 목록 항목 제목, 사이드바 블로그 이름",
+  },
   { className: "text-subtitle", usage: "글 부제목, 요약" },
 ];
 
@@ -25,10 +28,13 @@ const fixedTokens: TypographyToken[] = [
     className: "text-body-strong",
     usage: "검색 결과 제목, 작은 빈 상태 제목",
   },
-  { className: "text-body-sm", usage: "검색 결과 요약" },
+  { className: "text-body-sm", usage: "검색 결과 요약, 사이드바 소개와 목록" },
   { className: "text-label", usage: "버튼, 입력창, 탭 이름, 댓글 닉네임" },
   { className: "text-label-strong", usage: "현재 메뉴" },
-  { className: "text-caption", usage: "날짜, 태그 등 보조 정보" },
+  {
+    className: "text-caption",
+    usage: "날짜, 태그 등 보조 정보, 사이드바 블록 이름",
+  },
   { className: "text-caption-strong", usage: "툴팁, 토스트 제목" },
   { className: "text-logo", usage: "헤더 로고", sample: "Sulog" },
   { className: "text-numeral", usage: "404 숫자", sample: "404" },
