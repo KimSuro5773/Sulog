@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "#.storybook/preview";
 
 import { type ShadowToken, ShadowTokenList } from "./shadow-token-list";
 
@@ -10,18 +10,14 @@ const shadowTokens: ShadowToken[] = [
   },
 ];
 
-const meta = {
+const meta = preview.meta({
   title: "Foundations/Shadow",
   component: ShadowTokenList,
   parameters: {
     controls: { disable: true },
   },
-} satisfies Meta<typeof ShadowTokenList>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Shadow: Story = {
+export const Shadow = meta.story({
   args: { tokens: shadowTokens },
-};
+});

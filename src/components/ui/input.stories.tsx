@@ -1,12 +1,14 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Decorator } from "@storybook/nextjs-vite";
 import { Search } from "lucide-react";
+
+import preview from "#.storybook/preview";
 
 import { Field, FieldError } from "./field";
 import { Input } from "./input";
 
 const placeholder = "글 제목이나 내용을 검색해 보세요";
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Input",
   component: Input,
   tags: ["autodocs"],
@@ -20,31 +22,31 @@ const meta = {
     icon: { control: false },
     disabled: { control: "boolean" },
   },
-} satisfies Meta<typeof Input>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-const narrow: NonNullable<Story["decorators"]> = [
-  (Story) => <div className="max-w-md">{Story()}</div>,
+const narrow: Decorator[] = [
+  (Story) => (
+    <div className="max-w-md">
+      <Story />
+    </div>
+  ),
 ];
 
-export const Default: Story = {
+export const Default = meta.story({
   decorators: narrow,
-};
+});
 
-export const WithoutIcon: Story = {
+export const WithoutIcon = meta.story({
   args: { icon: undefined },
   decorators: narrow,
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { disabled: true },
   decorators: narrow,
-};
+});
 
-export const WithError: Story = {
+export const WithError = meta.story({
   decorators: narrow,
   render: (args) => (
     <Field invalid>
@@ -52,9 +54,9 @@ export const WithError: Story = {
       <FieldError>검색어를 두 글자 이상 입력해 주세요.</FieldError>
     </Field>
   ),
-};
+});
 
-export const States: Story = {
+export const States = meta.story({
   parameters: {
     controls: { disable: true },
     pseudo: {
@@ -62,7 +64,13 @@ export const States: Story = {
       focus: "#input-focus",
     },
   },
-  decorators: [(Story) => <div className="max-w-5xl">{Story()}</div>],
+  decorators: [
+    (Story) => (
+      <div className="max-w-5xl">
+        <Story />
+      </div>
+    ),
+  ],
   render: () => (
     <div className="grid grid-cols-3 gap-x-6 gap-y-8">
       {[
@@ -96,4 +104,4 @@ export const States: Story = {
       </div>
     </div>
   ),
-};
+});

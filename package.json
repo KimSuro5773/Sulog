@@ -2,6 +2,9 @@
   "name": "sulog",
   "version": "0.1.0",
   "private": true,
+  "imports": {
+    "#.storybook/preview": "./.storybook/preview.tsx"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",

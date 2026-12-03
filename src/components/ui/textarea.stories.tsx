@@ -1,5 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Decorator } from "@storybook/nextjs-vite";
 import { useState } from "react";
+
+import preview from "#.storybook/preview";
 
 import { Field, FieldCount, FieldDescription, FieldError } from "./field";
 import { Textarea } from "./textarea";
@@ -24,7 +26,7 @@ function CommentField() {
   );
 }
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Textarea",
   component: Textarea,
   tags: ["autodocs"],
@@ -35,32 +37,32 @@ const meta = {
   argTypes: {
     disabled: { control: "boolean" },
   },
-} satisfies Meta<typeof Textarea>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-const narrow: NonNullable<Story["decorators"]> = [
-  (Story) => <div className="max-w-md">{Story()}</div>,
+const narrow: Decorator[] = [
+  (Story) => (
+    <div className="max-w-md">
+      <Story />
+    </div>
+  ),
 ];
 
-export const Default: Story = {
+export const Default = meta.story({
   decorators: narrow,
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { disabled: true },
   decorators: narrow,
-};
+});
 
-export const WithDescriptionAndCount: Story = {
+export const WithDescriptionAndCount = meta.story({
   parameters: { controls: { disable: true } },
   decorators: narrow,
   render: () => <CommentField />,
-};
+});
 
-export const WithError: Story = {
+export const WithError = meta.story({
   decorators: narrow,
   render: (args) => (
     <Field invalid>
@@ -69,9 +71,9 @@ export const WithError: Story = {
       <FieldCount current={0} max={maxLength} />
     </Field>
   ),
-};
+});
 
-export const States: Story = {
+export const States = meta.story({
   parameters: {
     controls: { disable: true },
     pseudo: {
@@ -79,7 +81,13 @@ export const States: Story = {
       focus: "#textarea-focus",
     },
   },
-  decorators: [(Story) => <div className="max-w-5xl">{Story()}</div>],
+  decorators: [
+    (Story) => (
+      <div className="max-w-5xl">
+        <Story />
+      </div>
+    ),
+  ],
   render: () => (
     <div className="grid grid-cols-3 gap-x-6 gap-y-8">
       {[
@@ -117,4 +125,4 @@ export const States: Story = {
       </div>
     </div>
   ),
-};
+});

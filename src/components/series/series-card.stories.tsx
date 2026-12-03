@@ -1,10 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-
+import preview from "#.storybook/preview";
 import { sampleThumbnail } from "@/stories/sample-thumbnail";
 
 import { SeriesCard } from "./series-card";
 
-const meta = {
+const meta = preview.meta({
   title: "Series/SeriesCard",
   component: SeriesCard,
   tags: ["autodocs"],
@@ -27,19 +26,15 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof SeriesCard>;
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-
-export const WithoutThumbnail: Story = {
+export const WithoutThumbnail = meta.story({
   args: { thumbnailSrc: undefined },
-};
+});
 
-export const LongContent: Story = {
+export const LongContent = meta.story({
   args: {
     title:
       "Spring Boot 실전 트러블슈팅: 운영 중에 만난 N+1과 커넥션 풀 고갈 문제 정리",
@@ -53,10 +48,10 @@ export const LongContent: Story = {
       },
     },
   },
-};
+});
 
-export const Hovered: Story = {
+export const Hovered = meta.story({
   parameters: {
     pseudo: { hover: true },
   },
-};
+});

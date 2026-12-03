@@ -1,5 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-
+import preview from "#.storybook/preview";
 import { sampleThumbnail } from "@/stories/sample-thumbnail";
 
 import { type HomeSeries, SeriesSection } from "./series-section";
@@ -37,7 +36,7 @@ const series: HomeSeries[] = [
   },
 ];
 
-const meta = {
+const meta = preview.meta({
   title: "Home/SeriesSection",
   component: SeriesSection,
   tags: ["autodocs"],
@@ -52,14 +51,10 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof SeriesSection>;
+});
 
-export default meta;
+export const WithSeries = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const WithSeries: Story = {};
-
-export const Empty: Story = {
+export const Empty = meta.story({
   args: { series: [] },
-};
+});

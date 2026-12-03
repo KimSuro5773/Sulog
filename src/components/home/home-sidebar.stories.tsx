@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "#.storybook/preview";
 
 import {
   HomeSidebar,
@@ -34,7 +34,7 @@ const series: SidebarSeries[] = [
   },
 ];
 
-const meta = {
+const meta = preview.meta({
   title: "Home/HomeSidebar",
   component: HomeSidebar,
   tags: ["autodocs"],
@@ -50,19 +50,15 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof HomeSidebar>;
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-
-export const Empty: Story = {
+export const Empty = meta.story({
   args: { categories: [], series: [] },
-};
+});
 
-export const WithoutCategories: Story = {
+export const WithoutCategories = meta.story({
   args: { categories: [] },
   parameters: {
     docs: {
@@ -72,13 +68,13 @@ export const WithoutCategories: Story = {
       },
     },
   },
-};
+});
 
-export const WithoutSeries: Story = {
+export const WithoutSeries = meta.story({
   args: { series: [] },
-};
+});
 
-export const LongContent: Story = {
+export const LongContent = meta.story({
   args: {
     categories: [
       { name: "Observability".repeat(3), postCount: 128, href: "/articles" },
@@ -106,10 +102,10 @@ export const LongContent: Story = {
       },
     },
   },
-};
+});
 
-export const Hovered: Story = {
+export const Hovered = meta.story({
   parameters: {
     pseudo: { hover: true },
   },
-};
+});

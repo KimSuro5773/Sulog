@@ -1,9 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { SearchX } from "lucide-react";
+
+import preview from "#.storybook/preview";
 
 import { EmptyState } from "./empty-state";
 
-const meta = {
+const meta = preview.meta({
   title: "Components/EmptyState",
   component: EmptyState,
   tags: ["autodocs"],
@@ -17,19 +18,15 @@ const meta = {
     title: { control: "text" },
     description: { control: "text" },
   },
-} satisfies Meta<typeof EmptyState>;
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-
-export const WithoutDescription: Story = {
+export const WithoutDescription = meta.story({
   args: { description: undefined },
-};
+});
 
-export const WithoutIcon: Story = {
+export const WithoutIcon = meta.story({
   args: {
     icon: undefined,
     title: "아직 카테고리가 없습니다",
@@ -44,9 +41,9 @@ export const WithoutIcon: Story = {
       },
     },
   },
-};
+});
 
-export const LongTitle: Story = {
+export const LongTitle = meta.story({
   args: {
     title: `‘${"kubernetes".repeat(8)}’와 일치하는 글이 없습니다`,
   },
@@ -57,4 +54,4 @@ export const LongTitle: Story = {
       },
     },
   },
-};
+});

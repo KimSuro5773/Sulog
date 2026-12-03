@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "#.storybook/preview";
 
 import { type ZIndexToken, ZIndexTokenList } from "./z-index-token-list";
 
@@ -10,19 +10,15 @@ const zIndexTokens: ZIndexToken[] = [
   { className: "z-toast", usage: "알림 메시지, 툴팁" },
 ];
 
-const meta = {
+const meta = preview.meta({
   title: "Foundations/Z-index",
   component: ZIndexTokenList,
   parameters: {
     controls: { disable: true },
   },
-} satisfies Meta<typeof ZIndexTokenList>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const ZIndex: Story = {
+export const ZIndex = meta.story({
   name: "Z-index",
   args: { tokens: zIndexTokens },
-};
+});

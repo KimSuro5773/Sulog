@@ -1,10 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-
+import preview from "#.storybook/preview";
 import { ThemeProvider } from "@/provider/theme-provider";
 
 import { ThemeToggle } from "./theme-toggle";
 
-const meta = {
+const meta = preview.meta({
   title: "Components/ThemeToggle",
   component: ThemeToggle,
   tags: ["autodocs"],
@@ -15,8 +14,6 @@ const meta = {
       </ThemeProvider>
     ),
   ],
-} satisfies Meta<typeof ThemeToggle>;
+});
 
-export default meta;
-
-export const Default: StoryObj<typeof meta> = {};
+export const Default = meta.story();

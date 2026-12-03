@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "#.storybook/preview";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
 
@@ -33,7 +33,7 @@ const sections = [
   },
 ];
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Tabs",
   component: TabsList,
   tags: ["autodocs"],
@@ -57,15 +57,11 @@ const meta = {
       </TabsList>
     </Tabs>
   ),
-} satisfies Meta<typeof TabsList>;
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-
-export const States: Story = {
+export const States = meta.story({
   parameters: {
     controls: { disable: true },
     pseudo: {
@@ -118,9 +114,9 @@ export const States: Story = {
       ))}
     </div>
   ),
-};
+});
 
-export const Fill: Story = {
+export const Fill = meta.story({
   args: { layout: "fill" },
   render: (args) => (
     <Tabs defaultValue="post" className="max-w-md">
@@ -131,9 +127,9 @@ export const Fill: Story = {
       </TabsList>
     </Tabs>
   ),
-};
+});
 
-export const WithDivider: Story = {
+export const WithDivider = meta.story({
   args: { size: "md", divider: true },
   render: (args) => (
     <Tabs defaultValue="overview" className="max-w-xl">
@@ -151,9 +147,9 @@ export const WithDivider: Story = {
       ))}
     </Tabs>
   ),
-};
+});
 
-export const Scrollable: Story = {
+export const Scrollable = meta.story({
   render: (args) => (
     <Tabs defaultValue="all" className="w-56">
       <TabsList {...args}>
@@ -165,4 +161,4 @@ export const Scrollable: Story = {
       </TabsList>
     </Tabs>
   ),
-};
+});

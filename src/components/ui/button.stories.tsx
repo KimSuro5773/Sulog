@@ -1,6 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
+
+import preview from "#.storybook/preview";
 
 import { Button } from "./button";
 
@@ -39,7 +40,7 @@ const stateId = (variant: string, state: string) => `${variant}-${state}`;
 const selectorsFor = (state: string) =>
   variants.map(({ variant }) => `#${stateId(variant, state)}`);
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Button",
   component: Button,
   tags: ["autodocs"],
@@ -59,23 +60,19 @@ const meta = {
     disabled: { control: "boolean" },
     loading: { control: "boolean" },
   },
-} satisfies Meta<typeof Button>;
+});
 
-export default meta;
+export const Primary = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Primary: Story = {};
-
-export const Secondary: Story = {
+export const Secondary = meta.story({
   args: { variant: "secondary", children: "전체 보기" },
-};
+});
 
-export const Ghost: Story = {
+export const Ghost = meta.story({
   args: { variant: "ghost", children: "더보기" },
-};
+});
 
-export const States: Story = {
+export const States = meta.story({
   parameters: {
     controls: { disable: true },
     pseudo: {
@@ -110,9 +107,9 @@ export const States: Story = {
       ])}
     </div>
   ),
-};
+});
 
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: (args) => (
     <div className="flex items-center gap-4">
       <Button {...args} size="sm">
@@ -126,9 +123,9 @@ export const Sizes: Story = {
       </Button>
     </div>
   ),
-};
+});
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   args: { variant: "secondary" },
   render: (args) => (
     <div className="flex items-center gap-4">
@@ -146,9 +143,9 @@ export const WithIcon: Story = {
       </Button>
     </div>
   ),
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
   args: { loading: true },
   render: (args) => (
     <div className="flex items-center gap-4">
@@ -167,18 +164,18 @@ export const Loading: Story = {
       </Button>
     </div>
   ),
-};
+});
 
-export const LoadingOnSubmit: Story = {
+export const LoadingOnSubmit = meta.story({
   parameters: { controls: { disable: true } },
   render: () => <SubmitExample />,
-};
+});
 
-export const FullWidth: Story = {
+export const FullWidth = meta.story({
   args: { fullWidth: true },
   render: (args) => (
     <div className="max-w-sm">
       <Button {...args} />
     </div>
   ),
-};
+});

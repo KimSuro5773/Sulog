@@ -1,11 +1,12 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import type { Route } from "next";
+
+import preview from "#.storybook/preview";
 
 import { Pagination } from "./pagination";
 
 const getPageHref = (page: number): Route => `?page=${page}`;
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Pagination",
   component: Pagination,
   tags: ["autodocs"],
@@ -19,31 +20,27 @@ const meta = {
     totalPages: { control: { type: "number", min: 1 } },
     getPageHref: { control: false },
   },
-} satisfies Meta<typeof Pagination>;
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-
-export const MiddlePage: Story = {
+export const MiddlePage = meta.story({
   args: { page: 7 },
-};
+});
 
-export const LastPage: Story = {
+export const LastPage = meta.story({
   args: { page: 12 },
-};
+});
 
-export const FewPages: Story = {
+export const FewPages = meta.story({
   args: { page: 2, totalPages: 3 },
-};
+});
 
-export const SinglePage: Story = {
+export const SinglePage = meta.story({
   args: { totalPages: 1 },
-};
+});
 
-export const States: Story = {
+export const States = meta.story({
   args: { totalPages: 5 },
   parameters: {
     controls: { disable: true },
@@ -60,11 +57,11 @@ export const States: Story = {
       </p>
     </div>
   ),
-};
+});
 
-export const OnMobile: Story = {
+export const OnMobile = meta.story({
   args: { page: 7 },
   globals: {
     viewport: { value: "mobile1", isRotated: false },
   },
-};
+});

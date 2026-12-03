@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "#.storybook/preview";
 
 import { type ColorToken, ColorTokenList } from "./color-token-list";
 
@@ -237,30 +237,26 @@ const focusRingTokens: ColorToken[] = [
   },
 ];
 
-const meta = {
+const meta = preview.meta({
   title: "Foundations/Color",
   component: ColorTokenList,
   parameters: {
     controls: { disable: true },
   },
-} satisfies Meta<typeof ColorTokenList>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Foreground: Story = {
+export const Foreground = meta.story({
   args: { tokens: foregroundTokens, preview: "text" },
-};
+});
 
-export const Background: Story = {
+export const Background = meta.story({
   args: { tokens: backgroundTokens, preview: "background" },
-};
+});
 
-export const Stroke: Story = {
+export const Stroke = meta.story({
   args: { tokens: strokeTokens, preview: "border" },
-};
+});
 
-export const FocusRing: Story = {
+export const FocusRing = meta.story({
   args: { tokens: focusRingTokens, preview: "outline" },
-};
+});

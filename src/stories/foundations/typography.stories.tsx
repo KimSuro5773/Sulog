@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "#.storybook/preview";
 
 import {
   type TypographyToken,
@@ -62,29 +62,25 @@ const fixedTokens: TypographyToken[] = [
   },
 ];
 
-const meta = {
+const meta = preview.meta({
   title: "Foundations/Typography",
   component: TypographyTokenList,
   parameters: {
     controls: { disable: true },
   },
-} satisfies Meta<typeof TypographyTokenList>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Responsive: Story = {
+export const Responsive = meta.story({
   args: { tokens: responsiveTokens },
-};
+});
 
-export const ResponsiveOnMobile: Story = {
+export const ResponsiveOnMobile = meta.story({
   args: { tokens: responsiveTokens },
   globals: {
     viewport: { value: "mobile2", isRotated: false },
   },
-};
+});
 
-export const Fixed: Story = {
+export const Fixed = meta.story({
   args: { tokens: fixedTokens },
-};
+});

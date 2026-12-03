@@ -1,24 +1,20 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "#.storybook/preview";
 
 import { Footer } from "./footer";
 
-const meta = {
+const meta = preview.meta({
   title: "Layout/Footer",
   component: Footer,
   tags: ["autodocs"],
   parameters: {
     layout: "fullscreen",
   },
-} satisfies Meta<typeof Footer>;
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-
-export const OnMobile: Story = {
+export const OnMobile = meta.story({
   globals: {
     viewport: { value: "mobile1", isRotated: false },
   },
-};
+});

@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "#.storybook/preview";
 
 import { Spinner } from "./spinner";
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Spinner",
   component: Spinner,
   tags: ["autodocs"],
@@ -12,17 +12,13 @@ const meta = {
       options: ["sm", "md"],
     },
   },
-} satisfies Meta<typeof Spinner>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: { className: "text-neutral-subtle" },
-};
+});
 
-export const Sizes: Story = {
+export const Sizes = meta.story({
   parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex items-center gap-6 text-neutral-subtle">
@@ -36,9 +32,9 @@ export const Sizes: Story = {
       </span>
     </div>
   ),
-};
+});
 
-export const FollowsTextColor: Story = {
+export const FollowsTextColor = meta.story({
   parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex items-center gap-6 text-label">
@@ -56,9 +52,9 @@ export const FollowsTextColor: Story = {
       </span>
     </div>
   ),
-};
+});
 
-export const Standalone: Story = {
+export const Standalone = meta.story({
   parameters: { controls: { disable: true } },
   render: () => (
     <section
@@ -71,4 +67,4 @@ export const Standalone: Story = {
       </span>
     </section>
   ),
-};
+});

@@ -1,10 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-
+import preview from "#.storybook/preview";
 import { sampleThumbnail } from "@/stories/sample-thumbnail";
 
 import { PostListItem } from "./post-list-item";
 
-const meta = {
+const meta = preview.meta({
   title: "Post/PostListItem",
   component: PostListItem,
   tags: ["autodocs"],
@@ -27,19 +26,15 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof PostListItem>;
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-
-export const WithoutThumbnail: Story = {
+export const WithoutThumbnail = meta.story({
   args: { thumbnailSrc: undefined },
-};
+});
 
-export const LongContent: Story = {
+export const LongContent = meta.story({
   args: {
     title: `${"useTransition".repeat(6)}으로 검색 입력 지연 없애기`,
     summary:
@@ -52,16 +47,16 @@ export const LongContent: Story = {
       },
     },
   },
-};
+});
 
-export const Hovered: Story = {
+export const Hovered = meta.story({
   parameters: {
     pseudo: { hover: true },
   },
-};
+});
 
-export const OnMobile: Story = {
+export const OnMobile = meta.story({
   globals: {
     viewport: { value: "mobile2", isRotated: false },
   },
-};
+});

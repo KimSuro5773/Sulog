@@ -1,10 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-
+import preview from "#.storybook/preview";
 import { ThemeProvider } from "@/provider/theme-provider";
 
 import { Header } from "./header";
 
-const meta = {
+const meta = preview.meta({
   title: "Layout/Header",
   component: Header,
   tags: ["autodocs"],
@@ -19,34 +18,30 @@ const meta = {
     layout: "fullscreen",
     nextjs: { navigation: { pathname: "/" } },
   },
-} satisfies Meta<typeof Header>;
+});
 
-export default meta;
+export const Home = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Home: Story = {};
-
-export const Articles: Story = {
+export const Articles = meta.story({
   parameters: {
     nextjs: { navigation: { pathname: "/articles" } },
   },
-};
+});
 
-export const ArticleDetail: Story = {
+export const ArticleDetail = meta.story({
   parameters: {
     nextjs: { navigation: { pathname: "/articles/sample-post" } },
   },
-};
+});
 
-export const TagPage: Story = {
+export const TagPage = meta.story({
   parameters: {
     nextjs: { navigation: { pathname: "/tags/Docker" } },
   },
-};
+});
 
-export const OnMobile: Story = {
+export const OnMobile = meta.story({
   globals: {
     viewport: { value: "mobile1", isRotated: false },
   },
-};
+});

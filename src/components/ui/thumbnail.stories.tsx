@@ -1,10 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-
+import preview from "#.storybook/preview";
 import { sampleThumbnail } from "@/stories/sample-thumbnail";
 
 import { Thumbnail } from "./thumbnail";
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Thumbnail",
   component: Thumbnail,
   tags: ["autodocs"],
@@ -14,23 +13,19 @@ const meta = {
   argTypes: {
     src: { control: "text" },
   },
-} satisfies Meta<typeof Thumbnail>;
+});
 
-export default meta;
+export const Default = meta.story({});
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-
-export const WithoutImage: Story = {
+export const WithoutImage = meta.story({
   args: { src: undefined },
-};
+});
 
-export const ImageError: Story = {
+export const ImageError = meta.story({
   args: { src: "/not-found-thumbnail.png" },
-};
+});
 
-export const OnMobile: Story = {
+export const OnMobile = meta.story({
   parameters: { controls: { disable: true } },
   globals: {
     viewport: { value: "mobile2", isRotated: false },
@@ -41,9 +36,9 @@ export const OnMobile: Story = {
       <Thumbnail />
     </div>
   ),
-};
+});
 
-export const FullWidth: Story = {
+export const FullWidth = meta.story({
   parameters: {
     controls: { disable: true },
     docs: {
@@ -63,4 +58,4 @@ export const FullWidth: Story = {
       </div>
     </div>
   ),
-};
+});

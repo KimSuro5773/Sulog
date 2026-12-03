@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "#.storybook/preview";
 
 import {
   type DimensionToken,
@@ -45,29 +45,25 @@ const layoutTokens: DimensionToken[] = [
   },
 ];
 
-const meta = {
+const meta = preview.meta({
   title: "Foundations/Spacing",
   component: DimensionTokenList,
   parameters: {
     controls: { disable: true },
   },
-} satisfies Meta<typeof DimensionTokenList>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Scale: Story = {
+export const Scale = meta.story({
   args: { tokens: scaleTokens },
-};
+});
 
-export const Layout: Story = {
+export const Layout = meta.story({
   args: { tokens: layoutTokens },
-};
+});
 
-export const LayoutOnMobile: Story = {
+export const LayoutOnMobile = meta.story({
   args: { tokens: layoutTokens },
   globals: {
     viewport: { value: "mobile2", isRotated: false },
   },
-};
+});

@@ -1,5 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-
+import preview from "#.storybook/preview";
 import { Toaster } from "@/components/ui/sonner";
 import { highlightCode, type HighlightedCode } from "@/lib/markdown/highlight";
 
@@ -11,7 +10,7 @@ type CodeBlockStoryArgs = {
   filename?: string;
 };
 
-const meta = {
+const meta = preview.type<{ args: CodeBlockStoryArgs }>().meta({
   title: "Markdown/CodeBlock",
   args: {
     language: "java",
@@ -48,15 +47,11 @@ public class HealthController {
       filename={args.filename}
     />
   ),
-} satisfies Meta<CodeBlockStoryArgs>;
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-
-export const WithDiff: Story = {
+export const WithDiff = meta.story({
   args: {
     language: "yaml",
     filename: "docker-compose.yml",
@@ -67,9 +62,9 @@ export const WithDiff: Story = {
     healthcheck:
       interval: 3s  # 3초마다 확인합니다. # [!code ++]`,
   },
-};
+});
 
-export const WithHighlight: Story = {
+export const WithHighlight = meta.story({
   args: {
     language: "javascript",
     filename: "src/components/SearchBox.jsx",
@@ -81,9 +76,9 @@ export const WithHighlight: Story = {
   };
 }`,
   },
-};
+});
 
-export const PlainText: Story = {
+export const PlainText = meta.story({
   args: {
     language: "plain text",
     code: `배포 순서
@@ -91,18 +86,18 @@ export const PlainText: Story = {
 
 2. 상태 확인이 통과하면 트래픽을 옮깁니다.`,
   },
-};
+});
 
-export const Mermaid: Story = {
+export const Mermaid = meta.story({
   args: {
     language: "mermaid",
     code: `flowchart LR
   Client --> Nginx --> Blue
   Nginx -.-> Green`,
   },
-};
+});
 
-export const LongContent: Story = {
+export const LongContent = meta.story({
   args: {
     language: "typescript",
     filename:
@@ -112,4 +107,4 @@ export const LongContent: Story = {
   return response.markdown;
 }`,
   },
-};
+});

@@ -1,5 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-
+import preview from "#.storybook/preview";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const results = Array.from(
@@ -19,18 +18,14 @@ const categories = [
   "네트워크",
 ];
 
-const meta = {
+const meta = preview.meta({
   title: "Foundations/Scrollbar",
   parameters: {
     controls: { disable: true },
   },
-} satisfies Meta;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Vertical: Story = {
+export const Vertical = meta.story({
   render: () => (
     <ul className="h-48 w-72 overflow-y-auto rounded-md border p-4 text-body text-neutral-muted">
       {results.map((result) => (
@@ -40,17 +35,17 @@ export const Vertical: Story = {
       ))}
     </ul>
   ),
-};
+});
 
-export const Horizontal: Story = {
+export const Horizontal = meta.story({
   render: () => (
     <pre className="w-96 overflow-x-auto rounded-md border p-4 font-mono text-code text-neutral">
       <code>{code}</code>
     </pre>
   ),
-};
+});
 
-export const Hidden: Story = {
+export const Hidden = meta.story({
   render: () => (
     <Tabs defaultValue="전체" className="w-72">
       <TabsList>
@@ -62,4 +57,4 @@ export const Hidden: Story = {
       </TabsList>
     </Tabs>
   ),
-};
+});

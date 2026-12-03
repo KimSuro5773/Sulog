@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "#.storybook/preview";
 
 import {
   type DimensionToken,
@@ -35,22 +35,18 @@ const breakpointTokens: DimensionToken[] = [
   },
 ];
 
-const meta = {
+const meta = preview.meta({
   title: "Foundations/Size",
   component: DimensionTokenList,
   parameters: {
     controls: { disable: true },
   },
-} satisfies Meta<typeof DimensionTokenList>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Container: Story = {
+export const Container = meta.story({
   args: { tokens: containerTokens },
-};
+});
 
-export const Breakpoint: Story = {
+export const Breakpoint = meta.story({
   args: { tokens: breakpointTokens },
-};
+});

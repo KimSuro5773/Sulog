@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "#.storybook/preview";
 
 import { type MotionToken, MotionTokenList } from "./motion-token-list";
 
@@ -8,18 +8,14 @@ const motionTokens: MotionToken[] = [
   { className: "duration-slow", usage: "모달 등 큰 영역의 등장과 이동" },
 ];
 
-const meta = {
+const meta = preview.meta({
   title: "Foundations/Motion",
   component: MotionTokenList,
   parameters: {
     controls: { disable: true },
   },
-} satisfies Meta<typeof MotionTokenList>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Motion: Story = {
+export const Motion = meta.story({
   args: { tokens: motionTokens },
-};
+});

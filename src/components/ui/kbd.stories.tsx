@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "#.storybook/preview";
 
 import { Kbd } from "./kbd";
 
@@ -9,7 +9,7 @@ const hints = [
   { key: "⌘K", label: "Command K", action: "검색 열기" },
 ];
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Kbd",
   component: Kbd,
   tags: ["autodocs"],
@@ -20,19 +20,15 @@ const meta = {
     children: { control: "text" },
     label: { control: "text" },
   },
-} satisfies Meta<typeof Kbd>;
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-
-export const WithLabel: Story = {
+export const WithLabel = meta.story({
   args: { children: "⌘K", label: "Command K" },
-};
+});
 
-export const SingleKey: Story = {
+export const SingleKey = meta.story({
   parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex items-center gap-2">
@@ -41,9 +37,9 @@ export const SingleKey: Story = {
       <Kbd label="위 화살표">↑</Kbd>
     </div>
   ),
-};
+});
 
-export const ShortcutHints: Story = {
+export const ShortcutHints = meta.story({
   parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex flex-wrap items-center gap-4">
@@ -58,4 +54,4 @@ export const ShortcutHints: Story = {
       ))}
     </div>
   ),
-};
+});

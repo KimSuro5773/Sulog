@@ -1,5 +1,8 @@
-import { withThemeByClassName } from "@storybook/addon-themes";
-import type { Preview, ReactRenderer } from "@storybook/nextjs-vite";
+import addonA11y from "@storybook/addon-a11y";
+import addonDocs from "@storybook/addon-docs";
+import addonThemes, { withThemeByClassName } from "@storybook/addon-themes";
+import { definePreview, type ReactRenderer } from "@storybook/nextjs-vite";
+import addonPseudoStates from "storybook-addon-pseudo-states";
 
 import "@/app/globals.css";
 import { jetbrainsMono, pretendard } from "@/app/fonts";
@@ -12,7 +15,8 @@ document.documentElement.classList.add(
 
 document.documentElement.lang = "ko";
 
-const preview: Preview = {
+export default definePreview({
+  addons: [addonA11y(), addonDocs(), addonThemes(), addonPseudoStates()],
   parameters: {
     controls: {
       matchers: {
@@ -35,6 +39,4 @@ const preview: Preview = {
       </TooltipProvider>
     ),
   ],
-};
-
-export default preview;
+});

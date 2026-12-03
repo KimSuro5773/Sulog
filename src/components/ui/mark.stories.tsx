@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "#.storybook/preview";
 
 import { Mark } from "./mark";
 
@@ -10,7 +10,7 @@ function SampleTitle() {
   );
 }
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Mark",
   component: Mark,
   tags: ["autodocs"],
@@ -26,15 +26,11 @@ const meta = {
       에서 벗어나기
     </p>
   ),
-} satisfies Meta<typeof Mark>;
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-
-export const InSummary: Story = {
+export const InSummary = meta.story({
   parameters: { controls: { disable: true } },
   render: () => (
     <p className="max-w-xl text-body text-neutral-muted">
@@ -42,9 +38,9 @@ export const InSummary: Story = {
       <Mark>배포</Mark> 직후에도 오래된 응답이 나가지 않게 했습니다.
     </p>
   ),
-};
+});
 
-export const Surfaces: Story = {
+export const Surfaces = meta.story({
   parameters: { controls: { disable: true } },
   render: () => (
     <div className="grid grid-cols-[auto_auto] items-center justify-start gap-x-10 gap-y-6">
@@ -58,4 +54,4 @@ export const Surfaces: Story = {
       </div>
     </div>
   ),
-};
+});

@@ -1,5 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
+
+import preview from "#.storybook/preview";
 
 import { Chip, chipVariants } from "./chip";
 
@@ -50,7 +51,7 @@ function TagLinks() {
   );
 }
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Chip",
   component: Chip,
   tags: ["autodocs"],
@@ -61,23 +62,19 @@ const meta = {
     selected: { control: "boolean" },
     disabled: { control: "boolean" },
   },
-} satisfies Meta<typeof Chip>;
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-
-export const Selected: Story = {
+export const Selected = meta.story({
   args: { selected: true },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { disabled: true },
-};
+});
 
-export const States: Story = {
+export const States = meta.story({
   parameters: {
     controls: { disable: true },
     pseudo: {
@@ -104,14 +101,14 @@ export const States: Story = {
       <Chip disabled>비활성</Chip>
     </div>
   ),
-};
+});
 
-export const Filter: Story = {
+export const Filter = meta.story({
   parameters: { controls: { disable: true } },
   render: () => <FilterChips />,
-};
+});
 
-export const TagLinkList: Story = {
+export const TagLinkList = meta.story({
   parameters: { controls: { disable: true } },
   render: () => <TagLinks />,
-};
+});

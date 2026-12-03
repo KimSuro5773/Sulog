@@ -1,5 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Copy, Search } from "lucide-react";
+
+import preview from "#.storybook/preview";
 
 import { IconButton } from "./icon-button";
 
@@ -22,7 +23,7 @@ const stateId = (variant: string, state: string) => `icon-${variant}-${state}`;
 const selectorsFor = (state: string) =>
   variants.map(({ variant }) => `#${stateId(variant, state)}`);
 
-const meta = {
+const meta = preview.meta({
   title: "Components/IconButton",
   component: IconButton,
   tags: ["autodocs"],
@@ -42,23 +43,19 @@ const meta = {
     disabled: { control: "boolean" },
     children: { control: false },
   },
-} satisfies Meta<typeof IconButton>;
+});
 
-export default meta;
+export const Ghost = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Ghost: Story = {};
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: { variant: "primary" },
-};
+});
 
-export const Secondary: Story = {
+export const Secondary = meta.story({
   args: { variant: "secondary" },
-};
+});
 
-export const States: Story = {
+export const States = meta.story({
   parameters: {
     controls: { disable: true },
     pseudo: {
@@ -93,9 +90,9 @@ export const States: Story = {
       ])}
     </div>
   ),
-};
+});
 
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: (args) => (
     <div className="flex items-center gap-4">
       <IconButton {...args} size="md" aria-label="검색">
@@ -106,11 +103,10 @@ export const Sizes: Story = {
       </IconButton>
     </div>
   ),
-};
+});
 
-export const SizesOnMobile: Story = {
-  ...Sizes,
+export const SizesOnMobile = Sizes.extend({
   globals: {
     viewport: { value: "mobile2", isRotated: false },
   },
-};
+});

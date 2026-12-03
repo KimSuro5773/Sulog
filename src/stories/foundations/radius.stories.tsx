@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "#.storybook/preview";
 
 import { type RadiusToken, RadiusTokenList } from "./radius-token-list";
 
@@ -8,18 +8,14 @@ const radiusTokens: RadiusToken[] = [
   { className: "rounded-lg", usage: "썸네일, 시리즈 카드, 빈 상태 상자" },
 ];
 
-const meta = {
+const meta = preview.meta({
   title: "Foundations/Radius",
   component: RadiusTokenList,
   parameters: {
     controls: { disable: true },
   },
-} satisfies Meta<typeof RadiusTokenList>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Radius: Story = {
+export const Radius = meta.story({
   args: { tokens: radiusTokens },
-};
+});

@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { fn, userEvent, within } from "storybook/test";
 
+import preview from "#.storybook/preview";
 import { Mark } from "@/components/ui/mark";
 
 import { type SearchResult, SearchDialog } from "./search-dialog";
@@ -62,7 +62,7 @@ async function openSearch(canvasElement: HTMLElement, query?: string) {
   }
 }
 
-const meta = {
+const meta = preview.meta({
   title: "Search/SearchDialog",
   component: SearchDialog,
   tags: ["autodocs"],
@@ -75,38 +75,34 @@ const meta = {
   },
   parameters: {
     docs: {
-      story: { inline: false, iframeHeight: 640 },
+      story: { inline: false, iframeHeight: "640px" },
     },
   },
-} satisfies Meta<typeof SearchDialog>;
+});
 
-export default meta;
+export const Closed = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Closed: Story = {};
-
-export const Idle: Story = {
+export const Idle = meta.story({
   play: ({ canvasElement }) => openSearch(canvasElement),
-};
+});
 
-export const Results: Story = {
+export const Results = meta.story({
   args: { results },
   play: ({ canvasElement }) => openSearch(canvasElement, "배포"),
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
   args: { isLoading: true },
   play: ({ canvasElement }) => openSearch(canvasElement, "배포"),
-};
+});
 
-export const Empty: Story = {
+export const Empty = meta.story({
   args: { results: [] },
   play: ({ canvasElement }) => openSearch(canvasElement, "쿠버네티스"),
-};
+});
 
-export const LongQueryEmpty: Story = {
+export const LongQueryEmpty = meta.story({
   args: { results: [] },
   play: ({ canvasElement }) =>
     openSearch(canvasElement, "kubernetes".repeat(8)),
-};
+});

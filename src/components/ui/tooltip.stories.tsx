@@ -1,10 +1,11 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { ArrowUp, Copy, Link, Mail, Search } from "lucide-react";
+
+import preview from "#.storybook/preview";
 
 import { IconButton, iconButtonVariants } from "./icon-button";
 import { Tooltip } from "./tooltip";
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Tooltip",
   component: Tooltip,
   tags: ["autodocs"],
@@ -22,20 +23,22 @@ const meta = {
       </IconButton>
     </Tooltip>
   ),
-} satisfies Meta<typeof Tooltip>;
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-
-export const Open: Story = {
+export const Open = meta.story({
   args: { defaultOpen: true },
-  decorators: [(Story) => <div className="pb-12">{Story()}</div>],
-};
+  decorators: [
+    (Story) => (
+      <div className="pb-12">
+        <Story />
+      </div>
+    ),
+  ],
+});
 
-export const OnSmallButton: Story = {
+export const OnSmallButton = meta.story({
   parameters: { controls: { disable: true } },
   render: () => (
     <div className="pb-12">
@@ -46,9 +49,9 @@ export const OnSmallButton: Story = {
       </Tooltip>
     </div>
   ),
-};
+});
 
-export const OnLink: Story = {
+export const OnLink = meta.story({
   parameters: { controls: { disable: true } },
   render: () => (
     <div className="pb-12">
@@ -63,9 +66,9 @@ export const OnLink: Story = {
       </Tooltip>
     </div>
   ),
-};
+});
 
-export const LongLabel: Story = {
+export const LongLabel = meta.story({
   parameters: { controls: { disable: true } },
   render: () => {
     const label =
@@ -80,9 +83,9 @@ export const LongLabel: Story = {
       </div>
     );
   },
-};
+});
 
-export const FlipToTop: Story = {
+export const FlipToTop = meta.story({
   parameters: { layout: "fullscreen", controls: { disable: true } },
   render: () => (
     <div className="flex h-dvh items-end justify-center pb-4">
@@ -93,9 +96,9 @@ export const FlipToTop: Story = {
       </Tooltip>
     </div>
   ),
-};
+});
 
-export const Toolbar: Story = {
+export const Toolbar = meta.story({
   parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex items-center gap-1">
@@ -120,4 +123,4 @@ export const Toolbar: Story = {
       </Tooltip>
     </div>
   ),
-};
+});

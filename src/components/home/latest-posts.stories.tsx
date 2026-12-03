@@ -1,5 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-
+import preview from "#.storybook/preview";
 import { sampleThumbnail } from "@/stories/sample-thumbnail";
 
 import { type LatestPost, LatestPosts } from "./latest-posts";
@@ -66,7 +65,7 @@ const posts: LatestPost[] = [
   },
 ];
 
-const meta = {
+const meta = preview.meta({
   title: "Home/LatestPosts",
   component: LatestPosts,
   tags: ["autodocs"],
@@ -81,18 +80,14 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof LatestPosts>;
+});
 
-export default meta;
+export const WithPosts = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const WithPosts: Story = {};
-
-export const SinglePost: Story = {
+export const SinglePost = meta.story({
   args: { posts: posts.slice(0, 1) },
-};
+});
 
-export const Empty: Story = {
+export const Empty = meta.story({
   args: { posts: [] },
-};
+});

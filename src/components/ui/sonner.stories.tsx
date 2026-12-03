@@ -1,6 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useEffect } from "react";
 import { toast } from "sonner";
+
+import preview from "#.storybook/preview";
 
 import { Button } from "./button";
 import { Toaster } from "./sonner";
@@ -89,22 +90,18 @@ function AllStatesDemo() {
   return <Toaster expand visibleToasts={6} />;
 }
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Toast",
   component: Toaster,
   parameters: {
     controls: { disable: true },
   },
-} satisfies Meta<typeof Toaster>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Playground: Story = {
+export const Playground = meta.story({
   render: () => <ToastPlayground />,
-};
+});
 
-export const AllStates: Story = {
+export const AllStates = meta.story({
   render: () => <AllStatesDemo />,
-};
+});

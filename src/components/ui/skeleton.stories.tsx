@@ -1,27 +1,23 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "#.storybook/preview";
 
 import { Skeleton } from "./skeleton";
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Skeleton",
   component: Skeleton,
   tags: ["autodocs"],
   args: {
     className: "h-4 w-64",
   },
-} satisfies Meta<typeof Skeleton>;
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-
-export const Circle: Story = {
+export const Circle = meta.story({
   args: { className: "size-10 rounded-full" },
-};
+});
 
-export const CommentList: Story = {
+export const CommentList = meta.story({
   parameters: { controls: { disable: true } },
   render: () => (
     <section aria-busy="true" className="flex max-w-xl flex-col gap-5">
@@ -40,9 +36,9 @@ export const CommentList: Story = {
       ))}
     </section>
   ),
-};
+});
 
-export const SearchResults: Story = {
+export const SearchResults = meta.story({
   parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex max-w-xl flex-col">
@@ -55,4 +51,4 @@ export const SearchResults: Story = {
       ))}
     </div>
   ),
-};
+});

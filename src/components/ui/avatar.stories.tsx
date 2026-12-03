@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "#.storybook/preview";
 
 import { Avatar } from "./avatar";
 
@@ -12,7 +12,7 @@ const sizes = [
   { size: "lg", label: "lg 56px · 작성자 소개, 소개 페이지" },
 ] as const;
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Avatar",
   component: Avatar,
   tags: ["autodocs"],
@@ -24,23 +24,19 @@ const meta = {
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     src: { control: "text" },
   },
-} satisfies Meta<typeof Avatar>;
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-
-export const WithImage: Story = {
+export const WithImage = meta.story({
   args: { src: sampleImage },
-};
+});
 
-export const ImageError: Story = {
+export const ImageError = meta.story({
   args: { src: "/not-found-avatar.png" },
-};
+});
 
-export const Sizes: Story = {
+export const Sizes = meta.story({
   parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex flex-col gap-4">
@@ -53,9 +49,9 @@ export const Sizes: Story = {
       ))}
     </div>
   ),
-};
+});
 
-export const WithName: Story = {
+export const WithName = meta.story({
   parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex flex-col gap-8">
@@ -79,4 +75,4 @@ export const WithName: Story = {
       </div>
     </div>
   ),
-};
+});

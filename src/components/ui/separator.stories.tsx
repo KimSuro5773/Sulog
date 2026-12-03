@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import preview from "#.storybook/preview";
 
 import { Separator } from "./separator";
 
 const metaRowClassName =
   "flex items-center gap-2 text-caption text-neutral-subtle";
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Separator",
   component: Separator,
   tags: ["autodocs"],
@@ -18,13 +18,9 @@ const meta = {
       options: ["horizontal", "vertical"],
     },
   },
-} satisfies Meta<typeof Separator>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Horizontal: Story = {
+export const Horizontal = meta.story({
   render: (args) => (
     <div className="flex w-90 flex-col gap-4 text-caption text-neutral-subtle">
       <p>위 영역</p>
@@ -32,9 +28,9 @@ export const Horizontal: Story = {
       <p>아래 영역 · 부모 너비 360px를 채웁니다</p>
     </div>
   ),
-};
+});
 
-export const InPostList: Story = {
+export const InPostList = meta.story({
   args: { orientation: "vertical" },
   render: (args) => (
     <div className={metaRowClassName}>
@@ -43,9 +39,9 @@ export const InPostList: Story = {
       <time dateTime="2026-09-24">2026년 9월 24일</time>
     </div>
   ),
-};
+});
 
-export const InPostDetail: Story = {
+export const InPostDetail = meta.story({
   args: { orientation: "vertical" },
   render: (args) => (
     <div className={metaRowClassName}>
@@ -54,9 +50,9 @@ export const InPostDetail: Story = {
       <span>12분</span>
     </div>
   ),
-};
+});
 
-export const InSeriesDetail: Story = {
+export const InSeriesDetail = meta.story({
   args: { orientation: "vertical" },
   render: (args) => (
     <div className={metaRowClassName}>
@@ -67,4 +63,4 @@ export const InSeriesDetail: Story = {
       <span>마지막 업데이트 2026년 9월 17일</span>
     </div>
   ),
-};
+});
