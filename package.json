@@ -31,10 +31,10 @@
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
-    "@storybook/addon-a11y": "^10.6.7",
-    "@storybook/addon-docs": "^10.6.7",
-    "@storybook/addon-themes": "^10.6.7",
-    "@storybook/nextjs-vite": "^10.6.7",
+    "@storybook/addon-a11y": "^11.0.0",
+    "@storybook/addon-docs": "^11.0.0",
+    "@storybook/addon-themes": "^11.0.0",
+    "@storybook/nextjs-vite": "^11.0.0",
     "@tailwindcss/turbopack": "^4",
     "@tailwindcss/vite": "^4",
     "@types/hast": "^3.0.5",
@@ -45,16 +45,16 @@
     "eslint": "^9",
     "eslint-config-next": "16.5.0",
     "eslint-config-prettier": "^10.1.9",
-    "eslint-plugin-storybook": "^10.6.7",
+    "eslint-plugin-storybook": "^11.0.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.3",
     "prettier": "^3.9.10",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "storybook": "^10.6.7",
-    "storybook-addon-pseudo-states": "^10.6.7",
+    "storybook": "^11.0.0",
+    "storybook-addon-pseudo-states": "^11.0.0",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vite": "8.3.8"
+    "vite": "8.4.1"
   },
   "packageManager": "pnpm@12.25.1"
 }

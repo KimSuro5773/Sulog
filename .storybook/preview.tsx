@@ -20,28 +20,6 @@ const preview: Preview = {
         date: /Date$/i,
       },
     },
-    options: {
-      storySort: {
-        order: [
-          "Introduction",
-          "Foundations",
-          [
-            "Color",
-            "Typography",
-            "Spacing",
-            "Size",
-            "Radius",
-            "Shadow",
-            "Motion",
-            "Z-index",
-            "Scrollbar",
-          ],
-          "Components",
-          "Layout",
-          "Markdown",
-        ],
-      },
-    },
   },
   decorators: [
     withThemeByClassName<ReactRenderer>({

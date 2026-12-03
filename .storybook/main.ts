@@ -3,6 +3,28 @@ import tailwindcss from "@tailwindcss/vite";
 
 const config: StorybookConfig = {
   stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
+  storySorts: [
+    {
+      order: [
+        "Introduction",
+        "Foundations",
+        [
+          "Color",
+          "Typography",
+          "Spacing",
+          "Size",
+          "Radius",
+          "Shadow",
+          "Motion",
+          "Z-index",
+          "Scrollbar",
+        ],
+        "Components",
+        "Layout",
+        "Markdown",
+      ],
+    },
+  ],
   addons: [
     "@storybook/addon-a11y",
     "@storybook/addon-docs",
