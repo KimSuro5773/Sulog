@@ -22,3 +22,4 @@ playwright-report/
 storybook-static/
 
 .impeccable/
+.local/

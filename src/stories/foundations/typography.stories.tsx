@@ -22,14 +22,21 @@ const fixedTokens: TypographyToken[] = [
   { className: "text-body-lg", usage: "글 본문" },
   {
     className: "text-body",
-    usage: "기본 글자, UI 글자, 글 목록 요약, 댓글 내용",
+    usage: "기본 글자, 입력창, 글 목록 요약, 댓글 내용",
   },
   {
     className: "text-body-strong",
-    usage: "검색 결과 제목, 작은 빈 상태 제목",
+    usage: "빈 상태 제목",
   },
-  { className: "text-body-sm", usage: "검색 결과 요약, 사이드바 소개와 목록" },
-  { className: "text-label", usage: "버튼, 입력창, 탭 이름, 댓글 닉네임" },
+  {
+    className: "text-body-sm",
+    usage:
+      "검색 결과 요약, 시리즈 카드 설명, 빈 상태 설명, 사이드바 소개와 목록",
+  },
+  {
+    className: "text-label",
+    usage: "버튼, 메뉴, 탭 이름, 페이지 번호, 댓글 닉네임",
+  },
   { className: "text-label-strong", usage: "현재 메뉴" },
   {
     className: "text-caption",

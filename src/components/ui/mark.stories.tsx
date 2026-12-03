@@ -52,8 +52,8 @@ export const Surfaces: Story = {
       <div className="px-6 py-4">
         <SampleTitle />
       </div>
-      <span className="text-caption text-neutral-subtle">Floating 배경</span>
-      <div className="rounded-lg bg-layer-floating px-6 py-4 shadow-md">
+      <span className="text-caption text-neutral-subtle">선택된 검색 결과</span>
+      <div className="rounded-md bg-neutral-weak px-6 py-4">
         <SampleTitle />
       </div>
     </div>

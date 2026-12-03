@@ -1,9 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
-import { SeriesCard } from "./series-card";
+import { sampleThumbnail } from "@/stories/sample-thumbnail";
 
-const sampleImage =
-  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsl4ba0_ar_r8Iwt0W_e2hbGDpjS_KwjxiEmCGtxz6VA&s";
+import { SeriesCard } from "./series-card";
 
 const meta = {
   title: "Series/SeriesCard",
@@ -16,7 +15,7 @@ const meta = {
       "CI부터 무중단 배포, 롤백까지 개인 서비스에 맞는 배포 파이프라인을 처음부터 만들어 봅니다.",
     postCount: 5,
     updatedAt: "2026-09-17",
-    thumbnailSrc: sampleImage,
+    thumbnailSrc: sampleThumbnail,
   },
   argTypes: {
     href: { control: false },

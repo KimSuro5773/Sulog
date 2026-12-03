@@ -95,7 +95,7 @@ const backgroundTokens: ColorToken[] = [
     name: "bg.layer-floating",
     cssVar: "--bg-layer-floating",
     className: "bg-layer-floating",
-    usage: "드롭다운, 팝오버 등 떠 있는 요소 배경",
+    usage: "툴팁, 토스트 등 떠 있는 요소 배경",
   },
   {
     name: "bg.overlay",
@@ -107,19 +107,19 @@ const backgroundTokens: ColorToken[] = [
     name: "bg.neutral-weak",
     cssVar: "--bg-neutral-weak",
     className: "bg-neutral-weak",
-    usage: "태그, 보조 버튼 배경",
+    usage: "태그, 입력창, 썸네일 배경, 고스트 버튼에 마우스를 올렸을 때",
   },
   {
     name: "bg.neutral-weak-pressed",
     cssVar: "--bg-neutral-weak-pressed",
     className: "bg-neutral-weak-pressed",
-    usage: "보조 버튼을 눌렀을 때",
+    usage: "고스트 버튼을 눌렀을 때",
   },
   {
     name: "bg.neutral-subtle",
     cssVar: "--bg-neutral-subtle",
     className: "bg-neutral-subtle",
-    usage: "코드 블록, 카드 등 가장 약한 배경",
+    usage: "푸터, 카드, 빈 상태 상자 등 가장 약한 배경",
   },
   {
     name: "bg.disabled",
@@ -149,7 +149,7 @@ const backgroundTokens: ColorToken[] = [
     name: "bg.brand-weak",
     cssVar: "--bg-brand-weak",
     className: "bg-brand-weak",
-    usage: "선택된 항목 등 약한 브랜드 배경",
+    usage: "보조 버튼, 선택된 태그 등 약한 브랜드 배경",
   },
   {
     name: "bg.brand-weak-hover",
@@ -200,13 +200,13 @@ const strokeTokens: ColorToken[] = [
     name: "stroke.neutral-weak",
     cssVar: "--stroke-neutral-weak",
     className: "border-neutral-weak",
-    usage: "입력창, 체크박스 등 컨트롤 테두리",
+    usage: "입력창 테두리",
   },
   {
     name: "stroke.neutral-weak-hover",
     cssVar: "--stroke-neutral-weak-hover",
     className: "border-neutral-weak-hover",
-    usage: "컨트롤에 마우스를 올렸을 때",
+    usage: "입력창에 마우스를 올렸을 때",
   },
   {
     name: "stroke.neutral-muted",
@@ -218,7 +218,7 @@ const strokeTokens: ColorToken[] = [
     name: "stroke.neutral-subtle",
     cssVar: "--stroke-neutral-subtle",
     className: "border-neutral-subtle",
-    usage: "기본 구분선, 카드 테두리",
+    usage: "기본 구분선, 토스트와 비활성 입력창 테두리",
   },
   {
     name: "stroke.critical",

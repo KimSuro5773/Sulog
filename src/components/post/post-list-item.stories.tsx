@@ -1,9 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
-import { PostListItem } from "./post-list-item";
+import { sampleThumbnail } from "@/stories/sample-thumbnail";
 
-const sampleImage =
-  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsl4ba0_ar_r8Iwt0W_e2hbGDpjS_KwjxiEmCGtxz6VA&s";
+import { PostListItem } from "./post-list-item";
 
 const meta = {
   title: "Post/PostListItem",
@@ -16,7 +15,7 @@ const meta = {
       "타이핑할 때마다 목록이 버벅이던 문제를, 렌더링 우선순위를 나누는 방식으로 해결한 과정을 정리했습니다.",
     category: "프론트엔드",
     publishedAt: "2026-09-24",
-    thumbnailSrc: sampleImage,
+    thumbnailSrc: sampleThumbnail,
   },
   argTypes: {
     href: { control: false },

@@ -3,9 +3,9 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { type RadiusToken, RadiusTokenList } from "./radius-token-list";
 
 const radiusTokens: RadiusToken[] = [
-  { className: "rounded-sm", usage: "태그, 입력창, 작은 버튼" },
-  { className: "rounded-md", usage: "카드, 드롭다운, 코드 블록" },
-  { className: "rounded-lg", usage: "모달 등 큰 영역" },
+  { className: "rounded-sm", usage: "툴팁, 단축키 표시, 스켈레톤" },
+  { className: "rounded-md", usage: "버튼, 입력창, 코드 블록, 토스트" },
+  { className: "rounded-lg", usage: "썸네일, 시리즈 카드, 빈 상태 상자" },
 ];
 
 const meta = {

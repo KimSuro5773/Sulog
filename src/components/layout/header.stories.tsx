@@ -17,10 +17,7 @@ const meta = {
   ],
   parameters: {
     layout: "fullscreen",
-    nextjs: {
-      appDirectory: true,
-      navigation: { pathname: "/" },
-    },
+    nextjs: { navigation: { pathname: "/" } },
   },
 } satisfies Meta<typeof Header>;
 

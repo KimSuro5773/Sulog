@@ -1,15 +1,15 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
-import { Thumbnail } from "./thumbnail";
+import { sampleThumbnail } from "@/stories/sample-thumbnail";
 
-const sampleImage = `https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsl4ba0_ar_r8Iwt0W_e2hbGDpjS_KwjxiEmCGtxz6VA&s'`;
+import { Thumbnail } from "./thumbnail";
 
 const meta = {
   title: "Components/Thumbnail",
   component: Thumbnail,
   tags: ["autodocs"],
   args: {
-    src: sampleImage,
+    src: sampleThumbnail,
   },
   argTypes: {
     src: { control: "text" },
@@ -37,7 +37,7 @@ export const OnMobile: Story = {
   },
   render: () => (
     <div className="flex gap-4">
-      <Thumbnail src={sampleImage} />
+      <Thumbnail src={sampleThumbnail} />
       <Thumbnail />
     </div>
   ),
@@ -56,7 +56,7 @@ export const FullWidth: Story = {
   render: () => (
     <div className="flex flex-wrap gap-4">
       <div className="w-84">
-        <Thumbnail src={sampleImage} fullWidth sizes="336px" />
+        <Thumbnail src={sampleThumbnail} fullWidth sizes="336px" />
       </div>
       <div className="w-84">
         <Thumbnail fullWidth sizes="336px" />

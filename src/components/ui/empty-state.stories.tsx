@@ -32,14 +32,15 @@ export const WithoutDescription: Story = {
 export const WithoutIcon: Story = {
   args: {
     icon: undefined,
-    title: "아직 시리즈가 없습니다",
-    description:
-      "같은 주제로 이어지는 글을 묶으면 여기에 시리즈로 모아 보여 드립니다.",
+    title: "아직 카테고리가 없습니다",
+    description: undefined,
+    className: "rounded-lg bg-neutral-subtle py-8",
   },
   parameters: {
     docs: {
       description: {
-        story: "아이콘 없이 제목과 설명만 보여 줍니다.",
+        story:
+          "아이콘과 설명 없이 제목만 보여 줍니다. 홈 사이드바에서 카테고리가 없을 때 씁니다.",
       },
     },
   },
