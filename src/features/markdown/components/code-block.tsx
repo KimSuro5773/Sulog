@@ -1,7 +1,7 @@
 import { toJsxRuntime } from "hast-util-to-jsx-runtime";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 
-import type { HighlightedCode } from "@/lib/markdown/highlight";
+import type { HighlightedCode } from "@/features/markdown/lib/highlight";
 import { mergeClassNames } from "@/lib/merge-class-names";
 
 import { CodeBlockFrame } from "./code-block-frame";

@@ -1,6 +1,9 @@
 import preview from "#.storybook/preview";
 import { Toaster } from "@/components/ui/sonner";
-import { highlightCode, type HighlightedCode } from "@/lib/markdown/highlight";
+import {
+  highlightCode,
+  type HighlightedCode,
+} from "@/features/markdown/lib/highlight";
 
 import { CodeBlock } from "./code-block";
 

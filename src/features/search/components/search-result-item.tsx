@@ -1,7 +1,8 @@
 import { Autocomplete } from "@base-ui/react/autocomplete";
 
-import type { SearchResult } from "@/components/search/search-dialog";
 import { formatDate } from "@/lib/format-date";
+
+import type { SearchResult } from "./search-dialog";
 
 type SearchResultItemProps = {
   result: SearchResult;

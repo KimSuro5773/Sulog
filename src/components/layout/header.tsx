@@ -2,8 +2,8 @@ import Link from "next/link";
 
 import { Navigation } from "@/components/layout/navigation";
 import { SulogMark } from "@/components/layout/sulog-mark";
-import { HeaderSearch } from "@/components/search/header-search";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { HeaderSearch } from "@/features/search/components/header-search";
 
 export function Header() {
   return (

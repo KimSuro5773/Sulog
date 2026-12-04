@@ -2,12 +2,12 @@ import { FileText } from "lucide-react";
 import Link from "next/link";
 
 import { HomeSection } from "@/components/home/home-section";
+import { buttonVariants } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
 import {
   PostListItem,
   type PostListItemProps,
-} from "@/components/post/post-list-item";
-import { buttonVariants } from "@/components/ui/button";
-import { EmptyState } from "@/components/ui/empty-state";
+} from "@/features/post/components/post-list-item";
 import { mergeClassNames } from "@/lib/merge-class-names";
 
 export type LatestPost = PostListItemProps & { id: string };
