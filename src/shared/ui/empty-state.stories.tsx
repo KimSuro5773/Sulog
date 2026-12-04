@@ -1,7 +1,9 @@
-import { SearchX } from "lucide-react";
+import { FileText, SearchX } from "lucide-react";
+import Link from "next/link";
 
 import preview from "#.storybook/preview";
 
+import { buttonVariants } from "./button";
 import { EmptyState } from "./empty-state";
 
 const meta = preview.meta({
@@ -17,6 +19,7 @@ const meta = preview.meta({
     icon: { control: false },
     title: { control: "text" },
     description: { control: "text" },
+    action: { control: false },
   },
 });
 
@@ -38,6 +41,29 @@ export const WithoutIcon = meta.story({
       description: {
         story:
           "아이콘과 설명 없이 제목만 보여 줍니다. 홈 사이드바에서 카테고리가 없을 때 씁니다.",
+      },
+    },
+  },
+});
+
+export const WithAction = meta.story({
+  args: {
+    icon: <FileText />,
+    title: "아직 이 카테고리에 아티클이 없습니다",
+    description: "첫 글을 준비하고 있습니다. 조금만 기다려 주세요.",
+    action: (
+      <Link
+        href="/articles"
+        className={buttonVariants({ variant: "secondary" })}
+      >
+        아티클 전체 보기
+      </Link>
+    ),
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: "설명 아래에 버튼이나 링크를 보여 줍니다.",
       },
     },
   },

@@ -349,6 +349,7 @@
   }
 
   html {
+    scrollbar-gutter: stable;
     scroll-padding-top: calc(var(--spacing-header) + --spacing(11));
 
     @variant tablet {
