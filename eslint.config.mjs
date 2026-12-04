@@ -1,8 +1,17 @@
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
+
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 import prettier from "eslint-config-prettier/flat";
 import storybook from "eslint-plugin-storybook";
+
+const features = readdirSync(join(import.meta.dirname, "src/features"), {
+  withFileTypes: true,
+})
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name);
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -16,6 +25,35 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
   ]),
   ...storybook.configs["flat/recommended"],
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    rules: {
+      "import/no-restricted-paths": [
+        "error",
+        {
+          basePath: import.meta.dirname,
+          zones: [
+            ...features.map((feature) => ({
+              target: `./src/features/${feature}`,
+              from: "./src/features",
+              except: [`./${feature}`],
+              message: "features는 서로 import하지 않고 app에서 조합합니다.",
+            })),
+            {
+              target: "./src/features",
+              from: "./src/app",
+              message: "features는 app을 import하지 않습니다.",
+            },
+            {
+              target: ["./src/components", "./src/lib", "./src/provider"],
+              from: ["./src/features", "./src/app"],
+              message: "공용 코드는 features와 app을 import하지 않습니다.",
+            },
+          ],
+        },
+      ],
+    },
+  },
 ]);
 
 export default eslintConfig;
