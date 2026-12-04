@@ -1,17 +1,15 @@
 import { FileStack } from "lucide-react";
 
 import {
-  SeriesCard,
-  type SeriesCardProps,
-} from "@/features/series/components/series-card";
+  SeriesList,
+  type SeriesSummary,
+} from "@/features/series/components/series-list";
 import { EmptyState } from "@/shared/ui/empty-state";
 
 import { HomeSection } from "./home-section";
 
-export type HomeSeries = SeriesCardProps & { id: string };
-
 type SeriesSectionProps = {
-  series: HomeSeries[];
+  series: SeriesSummary[];
 };
 
 export function SeriesSection({ series }: SeriesSectionProps) {
@@ -30,13 +28,7 @@ export function SeriesSection({ series }: SeriesSectionProps) {
 
   return (
     <HomeSection title="시리즈">
-      <ul className="grid grid-cols-1 gap-6 tablet:grid-cols-3">
-        {series.map(({ id, ...item }) => (
-          <li key={id}>
-            <SeriesCard {...item} />
-          </li>
-        ))}
-      </ul>
+      <SeriesList series={series} />
     </HomeSection>
   );
 }
