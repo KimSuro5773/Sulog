@@ -2,19 +2,17 @@ import { FileText } from "lucide-react";
 import Link from "next/link";
 
 import {
-  PostListItem,
-  type PostListItemProps,
-} from "@/features/post/components/post-list-item";
+  PostList,
+  type PostListEntry,
+} from "@/features/post/components/post-list";
 import { mergeClassNames } from "@/shared/lib/merge-class-names";
 import { buttonVariants } from "@/shared/ui/button";
 import { EmptyState } from "@/shared/ui/empty-state";
 
 import { HomeSection } from "./home-section";
 
-export type LatestPost = PostListItemProps & { id: string };
-
 type LatestPostsProps = {
-  posts: LatestPost[];
+  posts: PostListEntry[];
 };
 
 export function LatestPosts({ posts }: LatestPostsProps) {
@@ -34,13 +32,7 @@ export function LatestPosts({ posts }: LatestPostsProps) {
   return (
     <HomeSection title="최신 아티클">
       <div className="flex flex-col gap-12">
-        <ul className="flex flex-col gap-10">
-          {posts.map(({ id, ...post }) => (
-            <li key={id}>
-              <PostListItem {...post} />
-            </li>
-          ))}
-        </ul>
+        <PostList posts={posts} />
         <Link
           href="/articles"
           className={mergeClassNames(

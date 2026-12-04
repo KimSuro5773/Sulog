@@ -25,10 +25,10 @@ export function PostListItem({
   return (
     <article
       data-slot="post-list-item"
-      className="group/post relative flex flex-col gap-4 rounded-lg has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-focus-ring tablet:flex-row tablet:items-center tablet:gap-6"
+      className="group/post relative flex flex-col gap-4 rounded-lg has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-focus-ring tablet:flex-row tablet:items-start tablet:gap-6"
     >
       <Thumbnail src={thumbnailSrc} />
-      <div className="flex min-w-0 flex-col gap-2">
+      <div className="flex min-w-0 flex-col gap-2 tablet:pt-1">
         <div className="flex items-center gap-2 text-caption text-neutral-subtle">
           <span>{category}</span>
           <Separator orientation="vertical" />
