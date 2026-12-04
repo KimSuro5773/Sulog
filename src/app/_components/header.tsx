@@ -1,9 +1,10 @@
 import Link from "next/link";
 
-import { Navigation } from "@/components/layout/navigation";
-import { SulogMark } from "@/components/layout/sulog-mark";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { HeaderSearch } from "@/features/search/components/header-search";
+
+import { Navigation } from "./navigation";
+import { SulogMark } from "./sulog-mark";
 
 export function Header() {
   return (

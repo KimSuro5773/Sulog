@@ -1,7 +1,6 @@
 import { FileText } from "lucide-react";
 import Link from "next/link";
 
-import { HomeSection } from "@/components/home/home-section";
 import { buttonVariants } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import {
@@ -9,6 +8,8 @@ import {
   type PostListItemProps,
 } from "@/features/post/components/post-list-item";
 import { mergeClassNames } from "@/lib/merge-class-names";
+
+import { HomeSection } from "./home-section";
 
 export type LatestPost = PostListItemProps & { id: string };
 

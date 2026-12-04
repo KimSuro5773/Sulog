@@ -1,6 +1,6 @@
-import { HomeSidebar } from "@/components/home/home-sidebar";
-import { LatestPosts } from "@/components/home/latest-posts";
-import { SeriesSection } from "@/components/home/series-section";
+import { HomeSidebar } from "./_components/home-sidebar";
+import { LatestPosts } from "./_components/latest-posts";
+import { SeriesSection } from "./_components/series-section";
 
 export default function Home() {
   return (

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 import "./globals.css";
+import { Footer } from "./_components/footer";
+import { Header } from "./_components/header";
 import { jetbrainsMono, pretendard } from "./fonts";
-import { Footer } from "@/components/layout/footer";
-import { Header } from "@/components/layout/header";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/provider/theme-provider";
