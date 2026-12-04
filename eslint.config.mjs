@@ -26,8 +26,9 @@ const eslintConfig = defineConfig([
   ]),
   ...storybook.configs["flat/recommended"],
   {
-    files: ["src/**/*.{ts,tsx}"],
+    files: ["src/**/*.{js,jsx,mjs,ts,tsx,mts,cts}"],
     rules: {
+      "@typescript-eslint/consistent-type-imports": "error",
       "import/no-restricted-paths": [
         "error",
         {
