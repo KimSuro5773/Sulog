@@ -51,7 +51,10 @@ export function SeriesCard({
         <div className="flex items-center gap-2 text-caption text-neutral-subtle">
           <span>아티클 {postCount}개</span>
           <Separator orientation="vertical" />
-          <time dateTime={updatedAt}>{formatDate(updatedAt)}</time>
+          <span>
+            <time dateTime={updatedAt}>{formatDate(updatedAt)}</time>
+            <span className="tablet:hidden desktop:inline"> 업데이트</span>
+          </span>
         </div>
       </div>
     </article>
