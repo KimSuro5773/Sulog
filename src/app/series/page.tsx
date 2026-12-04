@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 
+import { SeriesListScreen } from "./_components/series-list-screen";
+
 export const metadata: Metadata = {
   title: "시리즈",
 };
 
 export default function SeriesPage() {
-  return (
-    <div className="mx-auto max-w-list px-gutter">
-      <h1>시리즈</h1>
-    </div>
-  );
+  return <SeriesListScreen series={[]} />;
 }
