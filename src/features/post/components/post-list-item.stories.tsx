@@ -56,6 +56,13 @@ export const Hovered = meta.story({
 });
 
 export const OnMobile = meta.story({
+  parameters: {
+    docs: {
+      description: {
+        story: "모바일에서는 썸네일이 위, 글자가 아래에 놓입니다.",
+      },
+    },
+  },
   globals: {
     viewport: { value: "mobile2", isRotated: false },
   },

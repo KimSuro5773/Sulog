@@ -26,12 +26,19 @@ export const ImageError = meta.story({
 });
 
 export const OnMobile = meta.story({
-  parameters: { controls: { disable: true } },
+  parameters: {
+    controls: { disable: true },
+    docs: {
+      description: {
+        story: "모바일에서는 부모 너비를 채우고 3:2 비율로 보입니다.",
+      },
+    },
+  },
   globals: {
     viewport: { value: "mobile2", isRotated: false },
   },
   render: () => (
-    <div className="flex gap-4">
+    <div className="flex flex-col gap-4">
       <Thumbnail src={sampleThumbnail} />
       <Thumbnail />
     </div>

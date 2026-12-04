@@ -25,7 +25,7 @@ export function PostListItem({
   return (
     <article
       data-slot="post-list-item"
-      className="group/post relative flex items-start gap-4 rounded-lg has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-focus-ring tablet:items-center tablet:gap-6"
+      className="group/post relative flex flex-col gap-4 rounded-lg has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-focus-ring tablet:flex-row tablet:items-center tablet:gap-6"
     >
       <Thumbnail src={thumbnailSrc} />
       <div className="flex min-w-0 flex-col gap-2">

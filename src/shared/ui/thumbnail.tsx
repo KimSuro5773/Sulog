@@ -7,7 +7,7 @@ import { useState } from "react";
 
 import { mergeClassNames } from "@/shared/lib/merge-class-names";
 
-const FIXED_SIZES = "(min-width: 48rem) 200px, 96px";
+const DEFAULT_SIZES = "(min-width: 48rem) 200px, calc(100vw - 2.5rem)";
 
 const thumbnailVariants = cva(
   "relative isolate shrink-0 overflow-hidden rounded-lg bg-neutral-weak",
@@ -15,7 +15,7 @@ const thumbnailVariants = cva(
     variants: {
       fullWidth: {
         true: "aspect-video w-full",
-        false: "size-24 tablet:h-33.5 tablet:w-50",
+        false: "aspect-3/2 w-full tablet:h-33.5 tablet:w-50",
       },
     },
     defaultVariants: {
@@ -51,7 +51,7 @@ export function Thumbnail({
         src={src}
         alt=""
         fill
-        sizes={fullWidth ? `auto, ${sizes}` : FIXED_SIZES}
+        sizes={`auto, ${fullWidth ? sizes : DEFAULT_SIZES}`}
         className="object-cover dark:brightness-92"
         onError={() => setFailedSrc(src)}
       />

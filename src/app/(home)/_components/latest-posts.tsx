@@ -34,7 +34,7 @@ export function LatestPosts({ posts }: LatestPostsProps) {
   return (
     <HomeSection title="최신 아티클">
       <div className="flex flex-col gap-12">
-        <ul className="flex flex-col gap-8 tablet:gap-10">
+        <ul className="flex flex-col gap-10">
           {posts.map(({ id, ...post }) => (
             <li key={id}>
               <PostListItem {...post} />
