@@ -1,13 +1,13 @@
 import { FileText } from "lucide-react";
 import Link from "next/link";
 
-import { buttonVariants } from "@/components/ui/button";
-import { EmptyState } from "@/components/ui/empty-state";
 import {
   PostListItem,
   type PostListItemProps,
 } from "@/features/post/components/post-list-item";
-import { mergeClassNames } from "@/lib/merge-class-names";
+import { mergeClassNames } from "@/shared/lib/merge-class-names";
+import { buttonVariants } from "@/shared/ui/button";
+import { EmptyState } from "@/shared/ui/empty-state";
 
 import { HomeSection } from "./home-section";
 

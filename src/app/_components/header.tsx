@@ -1,7 +1,7 @@
 import Link from "next/link";
 
-import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { HeaderSearch } from "@/features/search/components/header-search";
+import { ThemeToggle } from "@/shared/ui/theme-toggle";
 
 import { Navigation } from "./navigation";
 import { SulogMark } from "./sulog-mark";

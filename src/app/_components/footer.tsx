@@ -1,8 +1,8 @@
 import { CodeXml, Mail } from "lucide-react";
 
-import { iconButtonVariants } from "@/components/ui/icon-button";
-import { Tooltip } from "@/components/ui/tooltip";
-import { mergeClassNames } from "@/lib/merge-class-names";
+import { mergeClassNames } from "@/shared/lib/merge-class-names";
+import { iconButtonVariants } from "@/shared/ui/icon-button";
+import { Tooltip } from "@/shared/ui/tooltip";
 
 const socialLinks = [
   { href: "https://github.com/KimSuro5773", label: "GitHub", Icon: CodeXml },

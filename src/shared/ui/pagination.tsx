@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 
-import { mergeClassNames } from "@/lib/merge-class-names";
+import { mergeClassNames } from "@/shared/lib/merge-class-names";
 
 const paginationItemVariants = cva(
   "inline-flex size-hit items-center justify-center rounded-full text-label transition-[background-color,color] duration-fast select-none [&_svg]:size-5",

@@ -6,7 +6,7 @@ import addonPseudoStates from "storybook-addon-pseudo-states";
 
 import "@/app/globals.css";
 import { jetbrainsMono, pretendard } from "@/app/fonts";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { TooltipProvider } from "@/shared/ui/tooltip";
 
 document.documentElement.classList.add(
   pretendard.variable,

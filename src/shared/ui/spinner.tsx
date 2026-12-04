@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from "class-variance-authority";
 
-import { mergeClassNames } from "@/lib/merge-class-names";
+import { mergeClassNames } from "@/shared/lib/merge-class-names";
 
 export const spinnerVariants = cva(
   "inline-block shrink-0 animate-[spin_800ms_linear_infinite] rounded-full border-2 border-current border-r-transparent motion-reduce:animate-none",

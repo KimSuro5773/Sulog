@@ -4,7 +4,7 @@ import { Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useSyncExternalStore } from "react";
 
-import { IconButton } from "@/components/ui/icon-button";
+import { IconButton } from "./icon-button";
 
 const themeOptions = {
   system: { Icon: Monitor, next: "light", nextLabel: "라이트 테마로 변경" },

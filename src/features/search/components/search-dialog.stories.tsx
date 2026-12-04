@@ -1,7 +1,7 @@
 import { fn, userEvent, within } from "storybook/test";
 
 import preview from "#.storybook/preview";
-import { Mark } from "@/components/ui/mark";
+import { Mark } from "@/shared/ui/mark";
 
 import { type SearchResult, SearchDialog } from "./search-dialog";
 

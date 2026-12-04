@@ -2,8 +2,9 @@ import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Children } from "react";
 
-import { Spinner } from "@/components/ui/spinner";
-import { mergeClassNames } from "@/lib/merge-class-names";
+import { mergeClassNames } from "@/shared/lib/merge-class-names";
+
+import { Spinner } from "./spinner";
 
 export const buttonVariants = cva(
   "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-label whitespace-nowrap transition-[background-color,color] duration-fast select-none data-disabled:pointer-events-none motion-safe:active:scale-98 [&_svg]:pointer-events-none [&_svg]:shrink-0",

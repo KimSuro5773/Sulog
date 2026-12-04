@@ -1,9 +1,9 @@
 import type { Route } from "next";
 import Link from "next/link";
 
-import { Separator } from "@/components/ui/separator";
-import { Thumbnail } from "@/components/ui/thumbnail";
-import { formatDate } from "@/lib/format-date";
+import { formatDate } from "@/shared/lib/format-date";
+import { Separator } from "@/shared/ui/separator";
+import { Thumbnail } from "@/shared/ui/thumbnail";
 
 const THUMBNAIL_SIZES =
   "(min-width: 64rem) 288px, (min-width: 48rem) 33vw, 100vw";

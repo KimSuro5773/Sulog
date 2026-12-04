@@ -1,5 +1,5 @@
 import preview from "#.storybook/preview";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@/shared/ui/tabs";
 
 const results = Array.from(
   { length: 20 },

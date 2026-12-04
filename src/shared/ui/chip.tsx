@@ -1,7 +1,7 @@
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle";
 import { cva } from "class-variance-authority";
 
-import { mergeClassNames } from "@/lib/merge-class-names";
+import { mergeClassNames } from "@/shared/lib/merge-class-names";
 
 export const chipVariants = cva(
   "inline-flex h-7 shrink-0 items-center justify-center rounded-full px-3 text-caption whitespace-nowrap transition-[background-color,color] duration-fast select-none data-disabled:pointer-events-none data-disabled:bg-neutral-weak data-disabled:text-disabled",

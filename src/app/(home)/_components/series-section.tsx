@@ -1,10 +1,10 @@
 import { FileStack } from "lucide-react";
 
-import { EmptyState } from "@/components/ui/empty-state";
 import {
   SeriesCard,
   type SeriesCardProps,
 } from "@/features/series/components/series-card";
+import { EmptyState } from "@/shared/ui/empty-state";
 
 import { HomeSection } from "./home-section";
 

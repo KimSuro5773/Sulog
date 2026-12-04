@@ -1,4 +1,4 @@
-import { mergeClassNames } from "@/lib/merge-class-names";
+import { mergeClassNames } from "@/shared/lib/merge-class-names";
 
 type MarkProps = React.ComponentProps<"mark">;
 

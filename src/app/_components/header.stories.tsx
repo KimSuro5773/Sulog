@@ -1,5 +1,5 @@
 import preview from "#.storybook/preview";
-import { ThemeProvider } from "@/provider/theme-provider";
+import { ThemeProvider } from "@/shared/provider/theme-provider";
 
 import { Header } from "./header";
 

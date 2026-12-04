@@ -2,7 +2,7 @@ import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
 import { cva } from "class-variance-authority";
 import Image from "next/image";
 
-import { mergeClassNames } from "@/lib/merge-class-names";
+import { mergeClassNames } from "@/shared/lib/merge-class-names";
 
 const avatarVariants = cva(
   "relative inline-flex shrink-0 overflow-hidden rounded-full bg-neutral-weak font-semibold text-neutral-muted select-none",

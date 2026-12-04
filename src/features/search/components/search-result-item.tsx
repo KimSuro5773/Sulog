@@ -1,6 +1,6 @@
 import { Autocomplete } from "@base-ui/react/autocomplete";
 
-import { formatDate } from "@/lib/format-date";
+import { formatDate } from "@/shared/lib/format-date";
 
 import type { SearchResult } from "./search-dialog";
 

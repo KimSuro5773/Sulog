@@ -1,7 +1,8 @@
 import { Field as FieldPrimitive } from "@base-ui/react/field";
 
-import { fieldControlClassName } from "@/components/ui/field";
-import { mergeClassNames } from "@/lib/merge-class-names";
+import { mergeClassNames } from "@/shared/lib/merge-class-names";
+
+import { fieldControlClassName } from "./field";
 
 type TextareaProps = Omit<
   FieldPrimitive.Control.Props,

@@ -3,7 +3,7 @@
 import { CircleAlert, CircleCheck, Info, TriangleAlert } from "lucide-react";
 import { Toaster as Sonner, type ToasterProps } from "sonner";
 
-import { Spinner } from "@/components/ui/spinner";
+import { Spinner } from "./spinner";
 
 export function Toaster(props: ToasterProps) {
   return (

@@ -1,7 +1,8 @@
 import { Input as InputPrimitive } from "@base-ui/react/input";
 
-import { fieldControlClassName } from "@/components/ui/field";
-import { mergeClassNames } from "@/lib/merge-class-names";
+import { mergeClassNames } from "@/shared/lib/merge-class-names";
+
+import { fieldControlClassName } from "./field";
 
 type InputProps = Omit<InputPrimitive.Props, "className"> & {
   icon?: React.ReactNode;

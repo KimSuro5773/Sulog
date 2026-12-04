@@ -1,7 +1,7 @@
 import { Field as FieldPrimitive } from "@base-ui/react/field";
 import { CircleAlert } from "lucide-react";
 
-import { mergeClassNames } from "@/lib/merge-class-names";
+import { mergeClassNames } from "@/shared/lib/merge-class-names";
 
 export const fieldControlClassName =
   "w-full min-w-0 rounded-md border border-neutral-weak bg-neutral-weak px-4 text-body text-neutral transition-[border-color,box-shadow] duration-fast placeholder:text-neutral-subtle enabled:not-focus:not-data-invalid:hover:border-neutral-weak-hover focus:border-(--stroke-focus-ring) focus:shadow-[inset_0_0_0_0.5px_var(--stroke-focus-ring)] focus:outline-hidden data-invalid:border-critical data-invalid:shadow-[inset_0_0_0_0.5px_var(--stroke-critical)] disabled:border-neutral-subtle disabled:text-disabled disabled:placeholder:text-disabled";

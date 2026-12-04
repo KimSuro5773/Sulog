@@ -45,9 +45,9 @@ const eslintConfig = defineConfig([
               message: "features는 app을 import하지 않습니다.",
             },
             {
-              target: ["./src/components", "./src/lib", "./src/provider"],
+              target: "./src/shared",
               from: ["./src/features", "./src/app"],
-              message: "공용 코드는 features와 app을 import하지 않습니다.",
+              message: "shared는 features와 app을 import하지 않습니다.",
             },
           ],
         },

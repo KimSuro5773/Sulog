@@ -5,11 +5,11 @@ import { Search, SearchX, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 
-import { EmptyState } from "@/components/ui/empty-state";
-import { IconButton } from "@/components/ui/icon-button";
-import { Input } from "@/components/ui/input";
-import { Kbd } from "@/components/ui/kbd";
-import { Skeleton } from "@/components/ui/skeleton";
+import { EmptyState } from "@/shared/ui/empty-state";
+import { IconButton } from "@/shared/ui/icon-button";
+import { Input } from "@/shared/ui/input";
+import { Kbd } from "@/shared/ui/kbd";
+import { Skeleton } from "@/shared/ui/skeleton";
 
 import { SearchResultItem } from "./search-result-item";
 

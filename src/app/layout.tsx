@@ -4,9 +4,9 @@ import "./globals.css";
 import { Footer } from "./_components/footer";
 import { Header } from "./_components/header";
 import { jetbrainsMono, pretendard } from "./fonts";
-import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { ThemeProvider } from "@/provider/theme-provider";
+import { ThemeProvider } from "@/shared/provider/theme-provider";
+import { Toaster } from "@/shared/ui/sonner";
+import { TooltipProvider } from "@/shared/ui/tooltip";
 
 export const metadata: Metadata = {
   title: {

@@ -4,8 +4,8 @@ import { Check, Copy } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
-import { IconButton } from "@/components/ui/icon-button";
-import { Tooltip } from "@/components/ui/tooltip";
+import { IconButton } from "@/shared/ui/icon-button";
+import { Tooltip } from "@/shared/ui/tooltip";
 
 export function CodeBlockCopyButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
