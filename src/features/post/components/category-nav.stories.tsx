@@ -1,20 +1,13 @@
 import preview from "#.storybook/preview";
+import { sampleCategories } from "@/stories/sample-categories";
 
-import { CategoryNav, type CategoryNavItem } from "./category-nav";
-
-const categories: CategoryNavItem[] = [
-  { name: "전체", href: "/articles", current: true },
-  { name: "프론트엔드", href: "/articles", current: false },
-  { name: "백엔드", href: "/articles", current: false },
-  { name: "인프라", href: "/articles", current: false },
-  { name: "회고", href: "/articles", current: false },
-];
+import { CategoryNav } from "./category-nav";
 
 const meta = preview.meta({
   title: "Post/CategoryNav",
   component: CategoryNav,
   tags: ["autodocs"],
-  args: { categories },
+  args: { categories: sampleCategories },
   argTypes: {
     categories: { control: false },
   },
@@ -24,7 +17,7 @@ export const Default = meta.story();
 
 export const Selected = meta.story({
   args: {
-    categories: categories.map((category) => ({
+    categories: sampleCategories.map((category) => ({
       ...category,
       current: category.name === "회고",
     })),
@@ -34,7 +27,7 @@ export const Selected = meta.story({
 export const OnMobile = meta.story({
   args: {
     categories: [
-      ...categories,
+      ...sampleCategories,
       { name: "데이터베이스", href: "/articles", current: false },
       { name: "네트워크", href: "/articles", current: false },
       { name: "디자인 시스템", href: "/articles", current: false },

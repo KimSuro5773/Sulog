@@ -1,8 +1,8 @@
-import type { PostListEntry } from "@/features/post/components/post-list";
+import type { PostSummary } from "@/features/post/components/post-list";
 
 import { sampleThumbnail } from "./sample-thumbnail";
 
-export const samplePosts: PostListEntry[] = [
+export const samplePosts: PostSummary[] = [
   {
     id: "react-18-use-transition",
     href: "/articles",
@@ -14,13 +14,13 @@ export const samplePosts: PostListEntry[] = [
     thumbnailSrc: sampleThumbnail,
   },
   {
-    id: "storybook-preview-with-github-actions",
+    id: "nextjs-preview-and-lighthouse-ci",
     href: "/articles",
     category: "인프라",
     publishedAt: "2026-09-17",
-    title: "GitHub Actions로 PR마다 Storybook 미리보기 자동 배포하기",
+    title: "GitHub Actions로 Next.js 프리뷰 배포와 Lighthouse 검사 자동화하기",
     summary:
-      "PR을 올리면 Storybook을 빌드하고, 바뀐 화면을 바로 볼 수 있는 주소를 코멘트로 남기는 과정을 설명합니다.",
+      "PR마다 프리뷰 주소를 만들고, Lighthouse 점수가 기준을 넘을 때만 병합되도록 검사 단계를 붙인 과정을 설명합니다.",
     thumbnailSrc: sampleThumbnail,
   },
   {
@@ -28,9 +28,9 @@ export const samplePosts: PostListEntry[] = [
     href: "/articles",
     category: "백엔드",
     publishedAt: "2026-09-09",
-    title: "Route Handler로 화면에 맞는 API 만들기",
+    title: "Next.js Route Handler로 BFF 계층 만들기",
     summary:
-      "여러 API를 서버에서 한 번에 호출하고, 화면에 필요한 값만 골라 브라우저로 보내는 구조를 설명합니다.",
+      "여러 API 응답을 화면 단위로 묶어 주는 BFF를 Route Handler로 만들고, 캐시와 에러 처리를 어떻게 나눴는지 비교합니다.",
     thumbnailSrc: sampleThumbnail,
   },
   {
@@ -44,22 +44,22 @@ export const samplePosts: PostListEntry[] = [
     thumbnailSrc: sampleThumbnail,
   },
   {
-    id: "design-system-one-year-retrospective",
+    id: "frontend-one-year-retrospective",
     href: "/articles",
     category: "회고",
     publishedAt: "2026-08-21",
-    title: "디자인 시스템 1년 회고: 혼자 만들고 관리하며 배운 것",
+    title: "프론트엔드 개발자 1년 회고: 디자인 시스템을 혼자 만들며 배운 것",
     summary:
-      "토큰부터 컴포넌트, Storybook 문서까지 혼자 맡으면서 잘한 점과 다시 한다면 바꿀 점을 솔직하게 적었습니다.",
+      "토큰 정리부터 컴포넌트 설계, 문서화까지 혼자 맡으면서 잘한 점과 다시 한다면 바꿀 점을 솔직하게 적었습니다.",
   },
   {
-    id: "cache-control-for-static-files",
+    id: "cdn-cache-first-screen-loading",
     href: "/articles",
     category: "인프라",
     publishedAt: "2026-08-12",
-    title: "Cache-Control 설정으로 재방문 속도 높이기",
+    title: "CDN 캐시 설정 하나로 첫 화면 로딩 시간을 절반으로 줄인 이야기",
     summary:
-      "이름에 해시가 붙은 JS와 CSS는 오래 저장하고, HTML은 매번 새로 확인하도록 캐시 정책을 나누었습니다.",
+      "정적 자원과 페이지 응답에 캐시 정책을 나누어 적용하고, 캐시 무효화 시점을 배포 파이프라인에 연결했습니다.",
     thumbnailSrc: sampleThumbnail,
   },
   {

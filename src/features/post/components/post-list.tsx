@@ -1,9 +1,9 @@
 import { PostListItem, type PostListItemProps } from "./post-list-item";
 
-export type PostListEntry = PostListItemProps & { id: string };
+export type PostSummary = PostListItemProps & { id: string };
 
 type PostListProps = {
-  posts: PostListEntry[];
+  posts: PostSummary[];
 };
 
 export function PostList({ posts }: PostListProps) {

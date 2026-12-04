@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import {
   PostList,
-  type PostListEntry,
+  type PostSummary,
 } from "@/features/post/components/post-list";
 import { mergeClassNames } from "@/shared/lib/merge-class-names";
 import { buttonVariants } from "@/shared/ui/button";
@@ -12,7 +12,7 @@ import { EmptyState } from "@/shared/ui/empty-state";
 import { HomeSection } from "./home-section";
 
 type LatestPostsProps = {
-  posts: PostListEntry[];
+  posts: PostSummary[];
 };
 
 export function LatestPosts({ posts }: LatestPostsProps) {

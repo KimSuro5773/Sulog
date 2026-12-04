@@ -7,9 +7,9 @@ import {
 
 const responsiveTokens: TypographyToken[] = [
   { className: "text-display", usage: "메인 화면 대표 문구" },
-  { className: "text-title-1", usage: "글 제목" },
+  { className: "text-title-1", usage: "글 제목, 목록 화면 제목" },
   { className: "text-title-2", usage: "본문 h2" },
-  { className: "text-title-3", usage: "본문 h3, 홈 영역 제목" },
+  { className: "text-title-3", usage: "본문 h3, 홈 영역 제목, 태그 영역 제목" },
   {
     className: "text-title-4",
     usage: "본문 h4, 글 목록 항목 제목, 사이드바 블로그 이름",
@@ -22,7 +22,7 @@ const fixedTokens: TypographyToken[] = [
   { className: "text-body-lg", usage: "글 본문" },
   {
     className: "text-body",
-    usage: "기본 글자, 입력창, 글 목록 요약, 댓글 내용",
+    usage: "기본 글자, 입력창, 목록 화면 설명, 글 목록 요약, 댓글 내용",
   },
   {
     className: "text-body-strong",
@@ -35,12 +35,12 @@ const fixedTokens: TypographyToken[] = [
   },
   {
     className: "text-label",
-    usage: "버튼, 메뉴, 탭 이름, 페이지 번호, 댓글 닉네임",
+    usage: "버튼, 메뉴, 탭 이름, 카테고리, 페이지 번호, 댓글 닉네임",
   },
-  { className: "text-label-strong", usage: "현재 메뉴" },
+  { className: "text-label-strong", usage: "현재 메뉴, 고른 카테고리" },
   {
     className: "text-caption",
-    usage: "날짜, 태그 등 보조 정보, 사이드바 블록 이름",
+    usage: "날짜, 태그 등 보조 정보, 글 수, 사이드바 블록 이름",
   },
   { className: "text-caption-strong", usage: "툴팁, 토스트 제목" },
   { className: "text-logo", usage: "헤더 로고", sample: "Sulog" },
