@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 
-import { mergeClassNames } from "@/shared/lib/merge-class-names";
+import { mergeClassNames } from "@/shared/lib/style/merge-class-names";
 import { EmptyState } from "@/shared/ui/empty-state";
 
 export type SidebarCategory = {

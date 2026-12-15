@@ -1,6 +1,6 @@
 import { CodeXml, Mail } from "lucide-react";
 
-import { mergeClassNames } from "@/shared/lib/merge-class-names";
+import { mergeClassNames } from "@/shared/lib/style/merge-class-names";
 import { iconButtonVariants } from "@/shared/ui/icon-button";
 import { Tooltip } from "@/shared/ui/tooltip";
 

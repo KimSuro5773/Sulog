@@ -1,4 +1,4 @@
-import { mergeClassNames } from "@/shared/lib/merge-class-names";
+import { mergeClassNames } from "@/shared/lib/style/merge-class-names";
 
 export function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
   return (

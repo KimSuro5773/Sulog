@@ -3,7 +3,7 @@
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
 import { cva } from "class-variance-authority";
 
-import { mergeClassNames } from "@/shared/lib/merge-class-names";
+import { mergeClassNames } from "@/shared/lib/style/merge-class-names";
 
 type TabsProps = Omit<TabsPrimitive.Root.Props, "className"> & {
   className?: string;

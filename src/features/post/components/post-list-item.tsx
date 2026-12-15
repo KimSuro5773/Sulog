@@ -1,7 +1,7 @@
 import type { Route } from "next";
 import Link from "next/link";
 
-import { formatDate } from "@/shared/lib/format-date";
+import { formatDate } from "@/shared/lib/date/format-date";
 import { Separator } from "@/shared/ui/separator";
 import { Thumbnail } from "@/shared/ui/thumbnail";
 

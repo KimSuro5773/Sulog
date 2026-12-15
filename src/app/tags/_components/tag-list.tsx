@@ -1,7 +1,7 @@
 import type { Route } from "next";
 import Link from "next/link";
 
-import { mergeClassNames } from "@/shared/lib/merge-class-names";
+import { mergeClassNames } from "@/shared/lib/style/merge-class-names";
 
 import { getLevelClassName } from "../_lib/get-level-class-name";
 

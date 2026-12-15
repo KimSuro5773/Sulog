@@ -5,7 +5,7 @@ import { ImageIcon } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
-import { mergeClassNames } from "@/shared/lib/merge-class-names";
+import { mergeClassNames } from "@/shared/lib/style/merge-class-names";
 
 const DEFAULT_SIZES = "(min-width: 48rem) 200px, calc(100vw - 2.5rem)";
 

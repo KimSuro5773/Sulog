@@ -5,7 +5,7 @@ import {
   PostList,
   type PostSummary,
 } from "@/features/post/components/post-list";
-import { mergeClassNames } from "@/shared/lib/merge-class-names";
+import { mergeClassNames } from "@/shared/lib/style/merge-class-names";
 import { buttonVariants } from "@/shared/ui/button";
 import { EmptyState } from "@/shared/ui/empty-state";
 

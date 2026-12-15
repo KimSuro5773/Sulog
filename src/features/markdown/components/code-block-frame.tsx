@@ -4,7 +4,7 @@ import { Toggle as TogglePrimitive } from "@base-ui/react/toggle";
 import { TextWrap } from "lucide-react";
 import { useState } from "react";
 
-import { mergeClassNames } from "@/shared/lib/merge-class-names";
+import { mergeClassNames } from "@/shared/lib/style/merge-class-names";
 import { iconButtonVariants } from "@/shared/ui/icon-button";
 import { Tooltip } from "@/shared/ui/tooltip";
 
