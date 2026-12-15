@@ -9,7 +9,7 @@ const responsiveTokens: TypographyToken[] = [
   { className: "text-display", usage: "메인 화면 대표 문구" },
   { className: "text-title-1", usage: "글 제목, 목록 화면 제목" },
   { className: "text-title-2", usage: "본문 h2" },
-  { className: "text-title-3", usage: "본문 h3, 홈 영역 제목, 태그 영역 제목" },
+  { className: "text-title-3", usage: "본문 h3, 홈 영역 제목" },
   {
     className: "text-title-4",
     usage: "본문 h4, 글 목록 항목 제목, 사이드바 블로그 이름",

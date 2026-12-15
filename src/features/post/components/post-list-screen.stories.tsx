@@ -7,7 +7,6 @@ import { buttonVariants } from "@/shared/ui/button";
 import { EmptyState } from "@/shared/ui/empty-state";
 import { sampleCategories } from "@/stories/sample-categories";
 import { samplePosts } from "@/stories/sample-posts";
-import { sampleTags } from "@/stories/sample-tags";
 
 import { PostListScreen } from "./post-list-screen";
 
@@ -22,7 +21,6 @@ const meta = preview.meta({
     description: "지금까지 쓴 모든 아티클을 카테고리별로 모아 볼 수 있습니다.",
     countLabel: "아티클 24개",
     categories: sampleCategories,
-    tags: sampleTags,
     posts: samplePosts,
     emptyState: (
       <EmptyState
@@ -36,7 +34,6 @@ const meta = preview.meta({
   },
   argTypes: {
     categories: { control: false },
-    tags: { control: false },
     posts: { control: false },
     emptyState: { control: false },
     pagination: { control: false },
@@ -54,10 +51,6 @@ export const TagPage = meta.story({
     description: "‘GitHub Actions’ 태그가 붙은 아티클을 모았습니다.",
     countLabel: "아티클 3개",
     categories: undefined,
-    tags: sampleTags.map((tag) => ({
-      ...tag,
-      current: tag.name === "GitHub Actions",
-    })),
     posts: samplePosts.filter((post) => post.category === "인프라"),
     pagination: { page: 1, totalPages: 1, getPageHref },
   },
@@ -102,15 +95,13 @@ export const Empty = meta.story({
   args: {
     countLabel: "아티클 0개",
     categories: [],
-    tags: [],
     posts: [],
     pagination: undefined,
   },
   parameters: {
     docs: {
       description: {
-        story:
-          "발행한 글이 없으면 카테고리, 태그, 페이지 번호가 보이지 않습니다.",
+        story: "발행한 글이 없으면 카테고리와 페이지 번호가 보이지 않습니다.",
       },
     },
   },

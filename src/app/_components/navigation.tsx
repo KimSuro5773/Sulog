@@ -7,8 +7,9 @@ import { usePathname } from "next/navigation";
 
 const menuItems: { href: Route; label: string; matches: string[] }[] = [
   { href: "/", label: "홈", matches: [] },
-  { href: "/articles", label: "아티클", matches: ["/articles", "/tags"] },
+  { href: "/articles", label: "아티클", matches: ["/articles"] },
   { href: "/series", label: "시리즈", matches: ["/series"] },
+  { href: "/tags", label: "태그", matches: ["/tags"] },
   { href: "/about", label: "소개", matches: ["/about"] },
 ];
 

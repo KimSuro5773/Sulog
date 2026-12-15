@@ -14,7 +14,6 @@ export default function ArticlesPage() {
       title="아티클"
       description="지금까지 쓴 모든 아티클을 카테고리별로 모아 볼 수 있습니다."
       countLabel="아티클 0개"
-      tags={[]}
       posts={[]}
       emptyState={
         <EmptyState
