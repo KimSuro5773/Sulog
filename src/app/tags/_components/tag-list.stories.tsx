@@ -2,6 +2,7 @@ import preview from "#.storybook/preview";
 import { sampleTags } from "@/stories/sample-tags";
 
 import { TagList } from "./tag-list";
+import { TagListSkeleton } from "./tag-list-skeleton";
 
 const meta = preview.meta({
   title: "Tag/TagList",
@@ -62,4 +63,9 @@ export const LongContent = meta.story({
       },
     },
   },
+});
+
+export const Loading = meta.story({
+  parameters: { controls: { disable: true } },
+  render: () => <TagListSkeleton />,
 });

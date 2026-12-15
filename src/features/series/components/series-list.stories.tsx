@@ -2,6 +2,7 @@ import preview from "#.storybook/preview";
 import { sampleSeries } from "@/stories/sample-series";
 
 import { SeriesList } from "./series-list";
+import { SeriesListSkeleton } from "./series-list-skeleton";
 
 const meta = preview.meta({
   title: "Series/SeriesList",
@@ -21,3 +22,8 @@ const meta = preview.meta({
 });
 
 export const Default = meta.story();
+
+export const Loading = meta.story({
+  parameters: { controls: { disable: true } },
+  render: () => <SeriesListSkeleton />,
+});
