@@ -25,6 +25,7 @@ export default defineMain({
         "Home",
         "Post",
         "Series",
+        "Tag",
         "Search",
       ],
     },
