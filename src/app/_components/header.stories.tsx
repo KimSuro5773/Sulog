@@ -1,3 +1,5 @@
+import { userEvent, within } from "storybook/test";
+
 import preview from "#.storybook/preview";
 import { ThemeProvider } from "@/shared/provider/theme-provider";
 
@@ -43,5 +45,16 @@ export const TagPage = meta.story({
 export const OnMobile = meta.story({
   globals: {
     viewport: { value: "mobile1", isRotated: false },
+  },
+});
+
+export const MobileMenuOpen = meta.story({
+  globals: {
+    viewport: { value: "mobile1", isRotated: false },
+  },
+  play: async ({ canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole("button", { name: "메뉴" }),
+    );
   },
 });

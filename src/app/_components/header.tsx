@@ -3,6 +3,7 @@ import Link from "next/link";
 import { HeaderSearch } from "@/features/search/components/header-search";
 import { ThemeToggle } from "@/shared/ui/theme-toggle";
 
+import { MobileMenu } from "./mobile-menu";
 import { Navigation } from "./navigation";
 import { SulogMark } from "./sulog-mark";
 
@@ -17,10 +18,11 @@ export function Header() {
           <SulogMark className="size-6 text-brand" />
           Sulog
         </Link>
-        <Navigation className="col-span-2 row-start-2 scrollbar-none h-11 overflow-x-auto tablet:col-2 tablet:row-start-1 tablet:h-header" />
+        <Navigation className="hidden h-header tablet:block" />
         <div className="flex h-header items-center gap-1">
-          <HeaderSearch />
           <ThemeToggle />
+          <HeaderSearch />
+          <MobileMenu className="tablet:hidden" />
         </div>
       </div>
     </header>
