@@ -1,15 +1,9 @@
-import type { Route } from "next";
 import Link from "next/link";
 
+import type { TagSummary } from "@/features/post/queries";
 import { mergeClassNames } from "@/shared/lib/style/merge-class-names";
 
 import { getLevelClassName } from "../_lib/get-level-class-name";
-
-export type TagSummary = {
-  name: string;
-  postCount: number;
-  href: Route;
-};
 
 type TagListProps = {
   tags: TagSummary[];

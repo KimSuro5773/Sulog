@@ -1,4 +1,4 @@
-import type { TagSummary } from "@/app/tags/_components/tag-list";
+import type { TagSummary } from "@/features/post/queries";
 
 export const sampleTags: TagSummary[] = [
   { name: "React", postCount: 11, href: "/tags" },

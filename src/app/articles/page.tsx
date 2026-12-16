@@ -1,8 +1,9 @@
-import { FileText } from "lucide-react";
 import type { Metadata } from "next";
 
-import { PostListScreen } from "@/features/post/components/post-list-screen";
-import { EmptyState } from "@/shared/ui/empty-state";
+import { PostListSkeleton } from "@/features/post/components/post-list-skeleton";
+import { AsyncBoundary } from "@/shared/lib/error/async-boundary";
+
+import { PostListSection } from "./_components/post-list-section";
 
 export const metadata: Metadata = {
   title: "아티클",
@@ -10,19 +11,19 @@ export const metadata: Metadata = {
 
 export default function ArticlesPage() {
   return (
-    <PostListScreen
-      title="아티클"
-      description="지금까지 쓴 모든 아티클을 카테고리별로 모아 볼 수 있습니다."
-      countLabel="아티클 0개"
-      posts={[]}
-      emptyState={
-        <EmptyState
-          icon={<FileText />}
-          title="아직 발행한 아티클이 없습니다"
-          description="첫 글을 준비하고 있습니다. 조금만 기다려 주세요."
-          className="py-16"
-        />
-      }
-    />
+    <div className="mx-auto max-w-list px-gutter pt-8 pb-16 tablet:pt-12 desktop:pb-20">
+      <header className="flex flex-col gap-2">
+        <h1 className="text-title-1 text-neutral">아티클</h1>
+        <p className="text-body text-neutral-muted">
+          지금까지 쓴 모든 아티클을 카테고리별로 모아 볼 수 있습니다.
+        </p>
+      </header>
+      <AsyncBoundary
+        loadingFallback={<PostListSkeleton className="mt-10" />}
+        errorTitle="아티클을 불러오지 못했습니다"
+      >
+        <PostListSection />
+      </AsyncBoundary>
+    </div>
   );
 }
